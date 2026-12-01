@@ -1838,6 +1838,10 @@ img,canvas,svg,video{max-width:100%}
 #battle .opponent-private{display:none!important}
 #battle .arena-player>.field:has(#moveChoices1){display:block!important}
 @media(max-width:700px){
+ /* Keep the intended vertical battle flow on narrow screens: opponent → terminal → player. */
+ #battle .arena-opponent{order:0}
+ #battle .battle-middle{order:1}
+ #battle .arena-player{order:2}
  #battle .battle-layout{gap:9px;padding:0}
  #battle .arena-fighter{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "identity" "moves";gap:8px;padding:11px;border-radius:14px}
  #battle .arena-fighter>.fighter-top{padding-bottom:6px}
