@@ -1688,4 +1688,97 @@ button,.btn,.tab,.move-choice{touch-action:manipulation}
 
 
 
+
+<style id="plakoro-mobile-fit-v2">
+/* Responsive fit pass: CSS only. Preserve battle DOM, IDs, handlers and stored data. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;overflow-x:hidden}
+img,canvas,svg,video{max-width:100%}
+.view,.panel,.battle-layout,.arena-fighter,.battle-middle,.terminal-panel{min-width:0;max-width:100%}
+.battle-layout{width:100%;gap:10px}
+.arena-fighter{width:100%;overflow:hidden}
+.arena-identity{grid-template-columns:clamp(52px,18vw,76px) minmax(0,1fr);min-width:0}
+.arena-mon-info,.arena-mon-info .field,.arena-mon-info select{min-width:0;max-width:100%}
+.arena-mon-info select{width:100%}
+.move-reveal-grid,.move-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.terminal-panel{width:100%;overflow:hidden}
+.terminal-hp-board{width:100%;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr);gap:5px;padding:8px}
+.terminal-hp-card{min-width:0;padding:7px}
+.terminal-hp-top{min-width:0;grid-template-columns:minmax(0,1fr);row-gap:3px}
+.terminal-hp-top>b,.terminal-hp-top>strong{grid-column:1;grid-row:auto;min-width:0}
+.terminal-hp-top>.dice-status-panel{grid-column:1;grid-row:auto;justify-content:flex-start}
+.terminal-hp-top>b{white-space:normal;overflow-wrap:anywhere;font-size:11px}
+.terminal-hp-top>strong{font-size:16px}
+.terminal-pokemon-stage{height:clamp(54px,17vw,94px)}
+.dice-results-board{width:100%;min-width:0}
+.dice-side-content{width:100%;min-width:0;gap:6px}
+.dice-side-zone .dice-row-inner{min-width:0;flex:1 1 0}
+.dice-side-zone .die-roll{width:auto;min-width:0;max-width:100%;flex:1 1 0}
+.dice-side-zone .die-faces{min-width:0;max-width:100%;flex-wrap:wrap}
+.dice-side-zone .energy-face{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.charikoro-column{flex:0 0 42px;width:42px;min-width:42px}
+.charikoro-board{width:42px;min-width:42px}
+#extraDieChoices{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0}
+.terminal-actions{display:flex;flex-wrap:wrap;min-width:0}
+.terminal-actions>*{min-width:0;max-width:100%;white-space:normal}
+.terminal-panel .log{overflow-wrap:anywhere;word-break:break-word}
+@media(max-width:600px){
+ body{font-size:14px}
+ main,.container,.app,.view{width:100%;max-width:100%;min-width:0}
+ .battle-layout{gap:8px;padding:0}
+ .arena-fighter{padding:10px;border-radius:13px}
+ .arena-fighter h3{font-size:15px}
+ .arena-identity{margin:7px 0;gap:8px}
+ .arena-mon-icon{width:clamp(52px,16vw,64px);height:clamp(52px,16vw,64px);border-radius:12px}
+ .arena-mon-info .hp{font-size:18px}
+ .arena-mon-info .sub{font-size:11px;overflow-wrap:anywhere}
+ .move-reveal-grid{gap:5px}
+ .move-reveal-grid .item{padding:7px;min-width:0;overflow-wrap:anywhere}
+ .battle-middle{padding:0}
+ .terminal-panel{padding:10px;border-radius:13px}
+ .terminal-heading{gap:6px;flex-wrap:wrap}
+ .terminal-hp-board{margin:8px 0 10px;grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:4px;padding:6px}
+ .terminal-hp-card{padding:6px 5px}
+ .terminal-pokemon-stage{height:clamp(48px,15vw,70px);margin:0 0 4px}
+ .terminal-hp-top>b{font-size:10px}
+ .terminal-hp-top>strong{font-size:14px}
+ .terminal-hp-vs{font-size:8px}
+ .terminal-hp-track{height:6px;margin-top:5px}
+ .terminal-hp-caption{font-size:9px}
+ .dice-row{gap:5px;margin:7px 0}
+ .dice-side-zone+.dice-side-zone{margin-top:9px;padding-top:8px}
+ .dice-side-title{font-size:11px}
+ .dice-side-content{gap:4px}
+ .dice-side-zone .dice-row-inner{gap:3px;padding:2px 0 4px}
+ .dice-side-zone .die-roll{gap:4px}
+ .dice-side-zone .die-roll small{font-size:9px}
+ .dice-side-zone .cube-front .energy-face{min-height:38px;padding:2px 1px}
+ .charikoro-column{flex-basis:38px;width:38px;min-width:38px;margin-top:13px;gap:4px}
+ .charikoro-title{font-size:9px}
+ .charikoro-board{width:38px;min-width:38px;height:48px;min-height:48px}
+ .charikoro-direction{font-size:19px}
+ .charikoro-label{font-size:8px}
+ .terminal-panel .terminal-actions{flex-direction:column;gap:6px}
+ .terminal-panel .terminal-actions>*{width:100%;min-height:44px;padding:10px;white-space:normal;line-height:1.35}
+ .terminal-panel .log{max-height:180px;min-height:65px;padding:9px;font-size:12px}
+ .move-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .move-choice{padding:8px;overflow-wrap:anywhere}
+ .move-choice b{font-size:12px}
+ .move-choice small{font-size:10px;line-height:1.35}
+ .panel{padding:11px}
+}
+@media(max-width:360px){
+ .terminal-hp-board{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:3px;padding:5px}
+ .terminal-hp-card{padding:5px 4px}
+ .terminal-hp-top>b{font-size:9px}
+ .terminal-hp-top>strong{font-size:12px}
+ .terminal-hp-vs{font-size:7px}
+ .dice-side-content{gap:3px}
+ .charikoro-column{flex-basis:34px;width:34px;min-width:34px}
+ .charikoro-board{width:34px;min-width:34px;height:44px;min-height:44px}
+ .terminal-panel{padding:8px}
+ .arena-fighter{padding:8px}
+}
+</style>
+
 </body></html>
