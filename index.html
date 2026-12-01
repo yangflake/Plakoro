@@ -1780,7 +1780,10 @@ button,.btn,.tab,.move-choice{touch-action:manipulation}
   var ownEnergy=document.createElement('div');ownEnergy.className='redesign-energy';ownEnergy.appendChild(ownDice);
   var bottomProfile=document.createElement('div');bottomProfile.className='redesign-profile';bottomProfile.appendChild(ownIdentity);
   bottom.append(tools,ownEnergy,bottomProfile);
-  redesign.append(top,center,bottom);
+  var support=document.createElement('div');support.hidden=true;support.setAttribute('aria-hidden','true');
+  var hpSupport=terminal.querySelector('.terminal-hp-board');if(hpSupport)support.appendChild(hpSupport);
+  Array.from(opponent.querySelectorAll('.opponent-private')).forEach(function(node){support.appendChild(node)});
+  redesign.append(top,center,bottom,support);
   root.replaceChildren(redesign);
   root.dataset.redesigned='1';
   var oldHeading=terminal.querySelector('.terminal-heading');if(oldHeading)oldHeading.remove();
