@@ -1781,4 +1781,117 @@ img,canvas,svg,video{max-width:100%}
 }
 </style>
 
+
+<style id="plakoro-battle-ui-rebuild-v3">
+/* Full battle-screen visual rebuild. DOM nodes/IDs remain in place for legacy handlers. */
+#battle{--battle-ink:#edf1ff;--battle-muted:#aeb8d2;--battle-line:#35415f;--battle-panel:#171f33;--battle-panel2:#202a43}
+#battle .battle-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;max-width:980px;margin:0 auto;min-width:0}
+#battle .arena-fighter{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.82fr);grid-template-areas:"head head" "identity moves";gap:10px 16px;padding:16px 18px;border:1px solid #d5dbea;border-radius:18px;background:linear-gradient(145deg,#fff,#f5f7fc);box-shadow:0 7px 22px #18213b0c}
+#battle .arena-fighter>.fighter-top{grid-area:head;display:flex;align-items:center;justify-content:space-between;padding-bottom:8px;border-bottom:1px solid #e4e8f1}
+#battle .arena-fighter>.arena-identity{grid-area:identity;display:grid;grid-template-columns:clamp(76px,10vw,112px) minmax(0,1fr);gap:14px;align-items:center;margin:0;min-width:0}
+#battle .arena-fighter .arena-mon-icon{width:clamp(76px,10vw,112px);height:clamp(76px,10vw,112px);border-radius:18px}
+#battle .arena-fighter .arena-mon-icon img{max-width:100%;max-height:100%;object-fit:contain}
+#battle .arena-fighter .arena-mon-info{min-width:0}
+#battle .arena-fighter .arena-mon-info .field{margin:0 0 5px}
+#battle .arena-fighter .arena-mon-info label{font-size:11px}
+#battle .arena-fighter .arena-mon-info select{font-size:15px;font-weight:800}
+#battle .arena-fighter .arena-mon-info .hp{font-size:25px;line-height:1.2}
+#battle .arena-fighter>.opponent-moves,#battle .arena-fighter>.field:has(#moveChoices1){grid-area:moves;align-self:center;min-width:0;margin:0;padding:0}
+#battle .arena-fighter .move-reveal-grid,#battle .arena-fighter .move-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#battle .arena-fighter .move-choice{min-width:0;min-height:62px;border-radius:12px;padding:9px 10px;overflow-wrap:anywhere}
+#battle .arena-fighter .move-choice b{font-size:13px}
+#battle .arena-fighter .move-choice small{font-size:11px;line-height:1.35}
+#battle .arena-fighter .field>label{display:block;margin-bottom:7px;font-size:12px;font-weight:850;color:#59647d}
+#battle .arena-opponent{border-top:4px solid #d76a79}
+#battle .arena-player{border-top:4px solid #7169d9}
+#battle .arena-opponent>.fighter-top .pill{background:#ffedf0;color:#a93648}
+#battle .arena-player>.fighter-top .pill{background:#eeedff;color:#5149b9}
+#battle .battle-middle{min-width:0;padding:0}
+#battle .terminal-panel{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;min-width:0;margin:0;padding:15px;border:1px solid #35415f;border-radius:18px;background:linear-gradient(155deg,#11192b,#1b2540);color:var(--battle-ink);box-shadow:0 10px 28px #10182b20}
+#battle .terminal-heading{margin:0;padding:0 2px 8px;border-bottom:1px solid #35415f}
+#battle .terminal-live{color:#dce4ff;font-size:12px;letter-spacing:.08em}
+#battle .terminal-status{margin:0;padding:12px 14px;border:1px solid #556486;border-radius:12px;background:#26324e;color:#f4f6ff;text-align:center;font-size:14px;font-weight:800;line-height:1.45}
+#battle .terminal-hp-board{margin:0;padding:9px;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:9px;background:#0c1323;border:1px solid #35415f;border-radius:14px}
+#battle .terminal-hp-card{min-width:0;padding:9px;border-radius:11px;background:#202b44;border-color:#435170}
+#battle .terminal-hp-opponent{border-top:3px solid #d76a79}
+#battle .terminal-hp-player{border-top:3px solid #8179ec}
+#battle .terminal-pokemon-stage{height:clamp(68px,10vw,108px);margin:0 0 5px}
+#battle .terminal-hp-top{grid-template-columns:minmax(0,1fr) auto;row-gap:4px}
+#battle .terminal-hp-top>b{font-size:12px;overflow-wrap:anywhere}
+#battle .terminal-hp-top>strong{font-size:17px;white-space:nowrap}
+#battle .terminal-hp-track{height:8px;margin-top:7px}
+#battle .terminal-hp-caption{font-size:10px;color:#c3cce1}
+#battle .terminal-hp-vs{font-size:11px;color:#aeb8d2}
+#battle #diceResults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0;min-width:0}
+#battle .dice-side-zone{min-width:0;margin:0;padding:10px;border:1px solid #394765;border-radius:12px;background:#202a43}
+#battle .dice-side-zone+.dice-side-zone{margin:0;padding:10px;border:1px solid #394765}
+#battle .dice-side-title{font-size:12px;font-weight:900;margin-bottom:6px}
+#battle .dice-side-content{min-width:0;gap:5px}
+#battle .dice-side-zone .dice-row-inner{min-width:0;gap:4px}
+#battle .dice-side-zone .die-roll{min-width:0;max-width:100%;flex:1 1 58px}
+#battle .charikoro-column{flex:0 0 44px;width:44px;min-width:44px}
+#battle .charikoro-board{width:44px;min-width:44px}
+#battle #extraDieChoices{margin:0!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#battle .terminal-actions{margin:0;display:flex;gap:8px}
+#battle .terminal-actions .btn{width:100%;min-height:50px;border-radius:12px;font-size:14px;font-weight:900}
+#battle .terminal-panel .log{margin:0;max-height:170px;min-height:60px;border:1px solid #303c59;background:#090f1d;border-radius:12px}
+#battle .opponent-private{display:none!important}
+#battle .arena-player>.field:has(#moveChoices1){display:block!important}
+@media(max-width:700px){
+ #battle .battle-layout{gap:9px;padding:0}
+ #battle .arena-fighter{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "identity" "moves";gap:8px;padding:11px;border-radius:14px}
+ #battle .arena-fighter>.fighter-top{padding-bottom:6px}
+ #battle .arena-fighter>.arena-identity{grid-template-columns:68px minmax(0,1fr);gap:10px}
+ #battle .arena-fighter .arena-mon-icon{width:68px;height:68px;border-radius:13px}
+ #battle .arena-fighter .arena-mon-info .hp{font-size:20px}
+ #battle .arena-fighter .arena-mon-info select{padding:7px 8px;font-size:14px}
+ #battle .arena-fighter .move-reveal-grid,#battle .arena-fighter .move-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #battle .arena-fighter .move-choice{min-height:56px;padding:8px}
+ #battle .arena-fighter .move-choice b{font-size:12px}
+ #battle .arena-fighter .move-choice small{font-size:10px}
+ #battle .terminal-panel{gap:8px;padding:9px;border-radius:14px}
+ #battle .terminal-heading{padding-bottom:6px}
+ #battle .terminal-status{padding:9px 10px;font-size:12px}
+ #battle .terminal-hp-board{grid-template-columns:minmax(0,1fr) 18px minmax(0,1fr);gap:4px;padding:5px}
+ #battle .terminal-hp-card{padding:6px 5px}
+ #battle .terminal-pokemon-stage{height:clamp(48px,16vw,66px)}
+ #battle .terminal-hp-top{grid-template-columns:minmax(0,1fr);row-gap:2px}
+ #battle .terminal-hp-top>b{font-size:10px}
+ #battle .terminal-hp-top>strong{font-size:14px}
+ #battle .terminal-hp-vs{font-size:8px}
+ #battle .terminal-hp-caption{font-size:9px}
+ #battle #diceResults{grid-template-columns:minmax(0,1fr);gap:6px}
+ #battle .dice-side-zone,#battle .dice-side-zone+.dice-side-zone{padding:7px}
+ #battle .dice-side-content{gap:4px}
+ #battle .dice-side-zone .dice-row-inner{gap:3px}
+ #battle .dice-side-zone .die-roll{flex:1 1 42px;gap:3px}
+ #battle .dice-side-zone .die-roll small{font-size:9px}
+ #battle .dice-side-zone .cube-front .energy-face{min-height:38px;padding:2px 1px}
+ #battle .charikoro-column{flex-basis:38px;width:38px;min-width:38px;margin-top:12px;gap:4px}
+ #battle .charikoro-board{width:38px;min-width:38px;height:47px;min-height:47px}
+ #battle .charikoro-direction{font-size:19px}
+ #battle .charikoro-label{font-size:8px}
+ #battle #extraDieChoices{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #battle .terminal-actions .btn{min-height:46px;font-size:13px}
+ #battle .terminal-panel .log{max-height:135px;min-height:52px;font-size:11px;padding:9px}
+}
+@media(max-width:360px){
+ #battle .arena-fighter{padding:9px}
+ #battle .arena-fighter>.arena-identity{grid-template-columns:58px minmax(0,1fr)}
+ #battle .arena-fighter .arena-mon-icon{width:58px;height:58px}
+ #battle .terminal-panel{padding:7px}
+ #battle .terminal-hp-board{grid-template-columns:minmax(0,1fr) 14px minmax(0,1fr);gap:3px;padding:4px}
+ #battle .terminal-hp-card{padding:5px 4px}
+ #battle .terminal-hp-top>b{font-size:9px}
+ #battle .terminal-hp-top>strong{font-size:12px}
+ #battle .dice-side-zone .die-roll{flex-basis:36px}
+ #battle .charikoro-column{flex-basis:34px;width:34px;min-width:34px}
+ #battle .charikoro-board{width:34px;min-width:34px;height:43px;min-height:43px}
+}
+@media(hover:hover) and (min-width:701px){
+ #battle .arena-fighter .move-choice:hover{border-color:#746de0;background:#f0efff;transform:translateY(-1px);box-shadow:0 5px 14px #302b7c16}
+ #battle .arena-fighter .move-choice{transition:transform .14s ease,border-color .14s ease,background .14s ease,box-shadow .14s ease}
+}
+</style>
+
 </body></html>
