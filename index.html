@@ -2357,6 +2357,29 @@ main>.view.hidden{display:none!important}
  #battle #inlineMovePickerChoices .move-choice b{font-size:11px}
  #battle #inlineMovePickerChoices .move-choice small{font-size:9px}
 }
+
+<style id="plakoro-player-width-and-command-cleanup">
+/* Both fighter cards must occupy the full battle column; avoid flex shrink-to-content. */
+#battle .battle-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;max-width:900px!important;min-width:0!important}
+#battle .arena-fighter{display:grid!important;align-self:stretch!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#battle .arena-opponent,#battle .arena-player{width:100%!important;max-width:100%!important;min-width:0!important}
+#battle .arena-player{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important}
+#battle .arena-player>.fighter-top{grid-column:1/-1!important}
+#battle .arena-player>.arena-identity{grid-column:1!important;min-width:0!important}
+#battle .arena-player>.inline-turn-picker{grid-column:2!important;min-width:0!important}
+#battle .arena-player>.setup-move-selection{grid-column:1/-1!important}
+#battle #rollAttack,#battle .terminal-actions:has(#rollAttack){display:none!important;visibility:hidden!important;pointer-events:none!important}
+#battle .terminal-hp-board{display:none!important}
+@media(max-width:760px){
+ #battle .battle-layout{align-items:stretch!important;width:100%!important}
+ #battle .arena-opponent,#battle .arena-player{width:100%!important;max-width:100%!important;align-self:stretch!important}
+ #battle .arena-player{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;grid-template-areas:"head head" "identity commands" "setup setup"!important}
+ #battle .arena-player>.fighter-top{grid-area:head;grid-column:1/-1!important}
+ #battle .arena-player>.arena-identity{grid-area:identity;grid-column:1!important}
+ #battle .arena-player>.inline-turn-picker{grid-area:commands;grid-column:2!important}
+ #battle .arena-player>.setup-move-selection{grid-area:setup;grid-column:1/-1!important}
+}
+</style>
 </style>
 
 </body></html>
