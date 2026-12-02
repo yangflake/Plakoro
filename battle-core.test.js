@@ -534,3 +534,103 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
   assert(all.some(p => p.name === '레쿠쟈' && p.type === '드래곤'), 'Rayquaza must retain the official Dragon type');
   console.log('Expanded database coverage passed: ' + all.length + ' Pokémon, ' + moves + ' move cards.');
 }
+
+
+{
+  const { result, ctx } = run(
+    { type: 'bonusByEnergy', energyType: '번개', value: 20 },
+    { counts: { 번개: 2, 물: 1 }, roll: [['번개'], ['번개'], ['물']] }
+  );
+  assert.equal(result.damage, 50, 'energy-count bonus must scale with matching rolled energy');
+}
+{
+  const { result } = run(
+    { type: 'healByEnergy', energyType: '풀', value: 10 },
+    { counts: { 풀: 3 }, roll: [['풀'], ['풀'], ['풀']] }
+  );
+  assert.equal(result.heal, 30, 'energy-count healing must scale with matching energy');
+}
+{
+  const effects = { immuneUnder: 40 };
+  const result = core.applyDamageRules({ damage: 40, failed: false, targetEffects: effects, move: { cost: {} }, posture: '정방향' });
+  assert.equal(result.damage, 0, 'threshold shield must stop damage at or below its threshold');
+  assert.equal(effects.immuneUnder, null, 'threshold shield must be consumed after a successful hit check');
+}
+{
+  const effects = { immuneUnder: 40 };
+  const result = core.applyDamageRules({ damage: 50, failed: false, targetEffects: effects, move: { cost: {} }, posture: '정방향' });
+  assert.equal(result.damage, 50, 'threshold shield must not stop damage above its threshold');
+}
+{
+  const effects = { immunePostures: ['왼쪽', '오른쪽'] };
+  const result = core.applyDamageRules({ damage: 70, failed: false, targetEffects: effects, move: { cost: {} }, posture: '왼쪽' });
+  assert.equal(result.damage, 0, 'posture-specific immunity must stop matching posture damage');
+  assert.deepEqual(effects.immunePostures, [], 'posture immunity must expire after the next eligible attack');
+}
+{
+  const effects = { failPostures: ['엎드림', '왼쪽'] };
+  const result = core.applyDamageRules({ damage: 70, failed: false, targetEffects: effects, move: { cost: {} }, posture: '왼쪽' });
+  assert.equal(result.failed, true, 'posture-specific failure must fail the opponent move');
+  assert.equal(result.damage, 0, 'failed posture move must deal no damage');
+  assert.deepEqual(effects.failPostures, [], 'posture failure must last one turn');
+}
+{
+  const own = {};
+  const { result } = run(
+    { type: 'rerollOwnPosture', value: 2, poses: ['정방향'] },
+    { own, posture: '정방향' }
+  );
+  assert.equal(own.nextPostureRerolls, 2, 'upright trigger should grant two posture rerolls');
+  const own2 = {};
+  run({ type: 'rerollOwnPosture', value: 2, poses: ['정방향'] }, { own: own2, posture: '뒤로' });
+  assert.equal(own2.nextPostureRerolls, 1, 'non-upright trigger should grant one posture reroll');
+}
+{
+  const { result } = run(
+    { type: 'postureBonusRoll', rolls: 3, value: 20, postures: ['정방향', '왼쪽'] },
+    { rollPostures: () => ['정방향', '뒤로', '왼쪽'] }
+  );
+  assert.equal(result.damage, 50, 'extra posture rolls should add damage for each matching result');
+}
+{
+  const { result } = run(
+    { type: 'bonusIfTargetType', targetType: '드래곤', value: 40 },
+    { targetType: '드래곤' }
+  );
+  assert.equal(result.damage, 50, 'target type conditional damage should apply to matching targets');
+}
+{
+  const { result } = run(
+    { type: 'bonusIfNoDamageLastTurn', value: 40 },
+    { own: { lastDamageReceived: 0 } }
+  );
+  assert.equal(result.damage, 50, 'no-damage-last-turn bonus should apply when no damage was received');
+}
+{
+  let chosen = null;
+  const { result } = run(
+    { type: 'forceOpponentMove' },
+    { targetEffects: {}, chooseOpponentMove: () => ({ id: 'forced-move', name: '지정 기술' }) }
+  );
+  assert.equal(result.damage, 10);
+  assert.equal(result.notes.some(n => n.includes('상대 다음 턴 기술 지정')), true);
+}
+{
+  const { result } = run(
+    { type: 'failMove', poses: ['엎드림'] },
+    { posture: '엎드림', heal: 20, selfDamage: 30 }
+  );
+  assert.equal(result.failed, true, 'failMove should mark the attack as failed');
+  assert.equal(result.damage, 0, 'failed move should deal no damage');
+  assert.equal(result.heal, 0, 'failed move should not heal');
+  assert.equal(result.selfDamage, 0, 'failed move should not apply recoil');
+}
+{
+  const html = fs.readFileSync('./index.html', 'utf8');
+  const moveUI = fs.readFileSync('./move-ui.js', 'utf8');
+  ['kusa','hono','mizu','kami','chou','tou','aku','haga','dora','sora','mu'].forEach(file => {
+    assert(html.includes(file) || moveUI.includes(file), 'type icon source must include ' + file);
+  });
+  assert(html.includes('function energyIconHtml'), 'energy dice must render image-backed type icons');
+  assert(moveUI.includes('move-cost-icons'), 'move cards must render image-backed energy cost icons');
+}
