@@ -649,5 +649,9 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
   const html = fs.readFileSync('./index.html', 'utf8');
   assert(html.includes('id="energyDieCustomizeModal"'), 'Transform Slash should open a die customization modal');
   assert(html.includes('function saveEnergyDieCustomization()'), 'die customization should save the selected die faces');
+  const pvp = fs.readFileSync('./pvp.js', 'utf8');
+  assert(pvp.includes("a.kind==='customizeDice'"), 'PvP host must accept updated die-face configurations');
+  assert(pvp.includes('window.plakoroPvpCustomizeDice'), 'PvP clients must submit customized dice to the room');
+  assert(pvp.includes('energy-type-icon'), 'PvP roll display must use image-backed type icons');
   assert(html.includes("db.rules.diceFaces=all"), 'customized energy die faces should persist in the existing database');
 }
