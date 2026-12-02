@@ -528,11 +528,14 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
   assert.equal(expansion.length, 14, 'all new expedition, starter and evolution Pokémon must be present');
   assert.equal(all.length, 29, 'complete Pokémon database should contain 29 Pokémon');
   const moves = all.reduce((sum, pokemon) => sum + pokemon.moves.length, 0);
-  const totalRegisteredMoves = (index.match(/makeMove\(/g) || []).length;
-  assert(totalRegisteredMoves >= 243, 'complete database should contain at least 243 registered move cards including canonical additions merged into starter records');
+  const canonicalStart = index.indexOf('const canonicalBaseMoves=');
+  const canonicalEnd = index.indexOf('Object.entries(canonicalBaseMoves)', canonicalStart);
+  const canonicalMoveCount = (index.slice(canonicalStart, canonicalEnd).match(/makeMove\(/g) || []).length;
+  const effectiveMoveCount = moves + canonicalMoveCount;
+  assert(effectiveMoveCount >= 243, 'complete runtime database should contain at least 243 move cards after canonical starter additions');
   assert(all.some(p => p.name === '어리짱'), 'approved Korean name 어리짱 must be used');
   assert(all.some(p => p.name === '레쿠쟈' && p.type === '드래곤'), 'Rayquaza must retain the official Dragon type');
-  console.log('Expanded database coverage passed: ' + all.length + ' Pokémon, ' + moves + ' move cards.');
+  console.log('Expanded database coverage passed: ' + all.length + ' Pokémon, ' + effectiveMoveCount + ' runtime move cards.');
 }
 
 
@@ -582,7 +585,7 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
   );
   assert.equal(own.nextPostureRerolls, 2, 'upright trigger should grant two posture rerolls');
   const own2 = {};
-  run({ type: 'rerollOwnPosture', value: 2, poses: ['정방향'] }, { own: own2, posture: '뒤로' });
+  run({ type: 'rerollOwnPosture', value: 2, triggerPostures: ['정방향'] }, { own: own2, posture: '뒤로' });
   assert.equal(own2.nextPostureRerolls, 1, 'non-upright trigger should grant one posture reroll');
 }
 {
