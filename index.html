@@ -2416,4 +2416,114 @@ main>.view.hidden{display:none!important}
 }
 </style>
 
+
+<style id="plakoro-battle-clarity-20261202">
+/* Battle screen: show the Pokémon and the action, not explanatory copy. */
+#battle #log,
+#battle .inline-turn-heading,
+#battle .fighter-top .arena-label,
+#battle .fighter-top .pill,
+#battle .arena-mon-info .sub,
+#battle .arena-mon-info .status {display:none!important}
+
+/* Larger, readable Pokémon portraits with name, HP and a prominent HP bar. */
+#battle .arena-identity{
+  grid-template-columns:104px minmax(0,1fr)!important;
+  gap:16px!important;align-items:center!important;margin:12px 0!important;
+}
+#battle .arena-mon-icon{
+  width:104px!important;height:104px!important;min-width:104px!important;
+  border-radius:18px!important;overflow:hidden!important;
+}
+#battle .arena-mon-info{display:flex!important;flex-direction:column!important;gap:5px!important}
+#battle .arena-mon-info .field{display:block!important;margin:0!important}
+#battle .arena-mon-info select{
+  width:100%!important;max-width:none!important;padding:7px 9px!important;
+  font-size:16px!important;font-weight:850!important;
+}
+#battle .arena-mon-info .hp{
+  font-size:24px!important;line-height:1.15!important;font-weight:900!important;
+}
+#battle .arena-mon-info .hpbar{
+  width:100%!important;max-width:none!important;height:12px!important;
+  margin:2px 0!important;border-radius:99px!important;
+}
+#battle .arena-mon-info .hpbar span{border-radius:99px!important}
+
+/* EneKoro results: allocate real space to all three dice and the posture die. */
+#battle #diceResults{gap:10px!important}
+#battle .dice-side-zone{padding:10px!important;gap:8px!important}
+#battle .dice-side-title{font-size:13px!important}
+#battle .dice-side-content{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 58px!important;
+  gap:8px!important;align-items:center!important;
+}
+#battle .dice-side-zone .dice-row-inner{
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:6px!important;align-items:stretch!important;overflow:visible!important;
+}
+#battle .dice-side-zone .die-roll{
+  min-width:0!important;width:100%!important;padding:5px 3px!important;
+  gap:5px!important;border-radius:9px!important;
+}
+#battle .dice-side-zone .die-roll small{font-size:10px!important}
+#battle .dice-side-zone .die-faces{gap:3px!important}
+#battle .dice-side-zone .energy-face{
+  min-width:0!important;min-height:48px!important;padding:4px 2px!important;
+  font-size:18px!important;border-width:2px!important;border-radius:8px!important;
+}
+#battle .dice-side-zone .energy-face .energy-symbol{font-size:21px!important}
+#battle .dice-side-zone .energy-face em{font-size:10px!important;line-height:1.1!important}
+#battle .charikoro-column{
+  width:58px!important;min-width:58px!important;flex-basis:58px!important;
+  margin:0!important;gap:4px!important;
+}
+#battle .charikoro-title{font-size:10px!important}
+#battle .charikoro-board{
+  width:56px!important;min-width:56px!important;height:66px!important;
+  min-height:66px!important;border-radius:10px!important;
+}
+#battle .charikoro-direction{font-size:28px!important}
+#battle .charikoro-label{font-size:10px!important}
+
+@media(max-width:760px){
+  #battle .arena-fighter{padding:10px!important}
+  #battle .arena-identity{
+    grid-template-columns:80px minmax(0,1fr)!important;
+    gap:10px!important;margin:8px 0!important;
+  }
+  #battle .arena-mon-icon{
+    width:80px!important;height:80px!important;min-width:80px!important;
+    border-radius:14px!important;
+  }
+  #battle .arena-mon-info select{font-size:14px!important;padding:6px 7px!important}
+  #battle .arena-mon-info .hp{font-size:21px!important}
+  #battle .arena-mon-info .hpbar{height:10px!important}
+  #battle .dice-side-zone{padding:8px!important}
+  #battle .dice-side-content{grid-template-columns:minmax(0,1fr) 52px!important;gap:6px!important}
+  #battle .dice-side-zone .dice-row-inner{gap:4px!important}
+  #battle .dice-side-zone .die-roll{padding:4px 2px!important}
+  #battle .dice-side-zone .die-roll small{font-size:9px!important}
+  #battle .dice-side-zone .energy-face{min-height:42px!important;font-size:16px!important}
+  #battle .dice-side-zone .energy-face .energy-symbol{font-size:19px!important}
+  #battle .dice-side-zone .energy-face em{font-size:9px!important}
+  #battle .charikoro-column{width:52px!important;min-width:52px!important;flex-basis:52px!important}
+  #battle .charikoro-board{width:50px!important;min-width:50px!important;height:60px!important;min-height:60px!important}
+  #battle .charikoro-direction{font-size:25px!important}
+}
+@media(max-width:420px){
+  #battle .arena-identity{grid-template-columns:72px minmax(0,1fr)!important;gap:8px!important}
+  #battle .arena-mon-icon{width:72px!important;height:72px!important;min-width:72px!important}
+  #battle .arena-mon-info .hp{font-size:19px!important}
+  #battle .dice-side-content{grid-template-columns:minmax(0,1fr) 48px!important;gap:4px!important}
+  #battle .dice-side-zone .dice-row-inner{gap:3px!important}
+  #battle .dice-side-zone .die-roll{padding:4px 1px!important}
+  #battle .dice-side-zone .energy-face{min-height:38px!important;padding:3px 1px!important}
+  #battle .dice-side-zone .energy-face .energy-symbol{font-size:17px!important}
+  #battle .dice-side-zone .energy-face em{font-size:8px!important}
+  #battle .charikoro-column{width:48px!important;min-width:48px!important;flex-basis:48px!important}
+  #battle .charikoro-board{width:46px!important;min-width:46px!important;height:56px!important;min-height:56px!important}
+}
+</style>
+
 </body></html>
