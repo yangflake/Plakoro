@@ -1064,12 +1064,13 @@ function renderSlots(n){const p=selectedPokemon(n);for(let i=0;i<4;i++){const el
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 })();
 
-function renderMoveChoices(){const root=document.getElementById('moveChoices1');if(!root)return;const p=selectedPokemon('1');if(!p){root.innerHTML='';return}const selected=[0,1,2,3].map(i=>document.getElementById(`p1s${i}`)?.value).filter(Boolean);if(window.PlakoroMoveUI)window.PlakoroMoveUI.renderCards(root,p.moves,selected,{keyAttribute:'data-action-key',getId:m=>m.id,costText,disabled:battle.started,getDisabledReason:m=>battle.effects['1']?.blocked===m.id?'봉쇄됨':'',getDetail:(m,reason)=>(reason?'봉쇄됨 · ':'')+'기본 피해 '+m.damage+' · '+costText(m.cost)});else root.innerHTML='';root.querySelectorAll('[data-action-key]').forEach(btn=>btn.onclick=()=>{if(battle.started)return;const id=btn.dataset.actionKey,now=[0,1,2,3].map(i=>document.getElementById(`p1s${i}`).value).filter(Boolean);if(now.includes(id)){syncPlayerMoves(now.filter(x=>x!==id));return}if(now.length>=4){alert('기술은 7개 중 4개까지만 선택할 수 없습니다. 먼저 선택한 기술 하나를 해제해 주세요.');return}syncPlayerMoves([...now,id]);const selectedNow=[0,1,2,3].map(i=>document.getElementById(`p1s${i}`)?.value).filter(Boolean);if(selectedNow.length===4&&new Set(selectedNow).size===4)startBattle()})}
+function renderMoveChoices(){const root=document.getElementById('moveChoices1');if(!root)return;const p=selectedPokemon('1');if(!p){root.innerHTML='';return}const selected=[0,1,2,3].map(i=>document.getElementById(`p1s${i}`)?.value).filter(Boolean);if(window.PlakoroMoveUI)window.PlakoroMoveUI.renderCards(root,p.moves,selected,{keyAttribute:'data-action-key',getId:m=>m.id,costText,disabled:battle.started,getDisabledReason:m=>battle.effects['1']?.blocked===m.id?'봉쇄됨':'',getDetail:(m,reason)=>(reason?'봉쇄 · ':'')+compactMoveDetail(m)});else root.innerHTML='';root.querySelectorAll('[data-action-key]').forEach(btn=>btn.onclick=()=>{if(battle.started)return;const id=btn.dataset.actionKey,now=[0,1,2,3].map(i=>document.getElementById(`p1s${i}`).value).filter(Boolean);if(now.includes(id)){syncPlayerMoves(now.filter(x=>x!==id));return}if(now.length>=4){alert('기술은 7개 중 4개까지만 선택할 수 없습니다. 먼저 선택한 기술 하나를 해제해 주세요.');return}syncPlayerMoves([...now,id]);const selectedNow=[0,1,2,3].map(i=>document.getElementById(`p1s${i}`)?.value).filter(Boolean);if(selectedNow.length===4&&new Set(selectedNow).size===4)startBattle()})}
 function syncPlayerMoves(ids){const p=selectedPokemon('1');const valid=(ids||[]).map(String).filter((id,i,a)=>a.indexOf(id)===i&&p?.moves.some(m=>String(m.id)===id)).slice(0,4);for(let i=0;i<4;i++){const el=document.getElementById(`p1s${i}`);if(!el)continue;const id=valid[i]||'';if(id&&!Array.from(el.options).some(o=>String(o.value)===id)){el.innerHTML=(p?.moves||[]).map(m=>'<option value="'+String(m.id)+'">'+esc(m.name)+' · '+costText(m.cost)+'</option>').join('')}el.value=id;if(!id)el.selectedIndex=-1;battle.slots['1'][i]=id}renderTurnMove('1');updateSlotInfo('1');renderMoveChoices();refreshBattle()}
 function updateSlotInfo(n){const ids=[0,1,2,3].map(i=>document.getElementById(`p${n}s${i}`).value).filter(Boolean);const unique=ids.length===4&&new Set(ids).size===4;const el=document.getElementById(`slotInfo${n}`);if(el&&n==='1')el.textContent=`선택 ${new Set(ids).size}/4개${battle.started?' · 대전 중 변경 불가':' · 대전 시작 전까지 변경 가능'}`;}
 function renderTurnMove(n){const p=selectedPokemon(n),el=document.getElementById('m'+n),old=el.value,slots=battle.slots[n]||[];el.innerHTML=slots.map(id=>moveById(p,id)).filter(Boolean).map(m=>`<option value="${m.id}">${esc(m.name)} (${m.damage} 피해 · ${costText(m.cost)})</option>`).join('');if(old&&slots.includes(old))el.value=old;if(n==='1'){const m=moveById(p,el.value),label=document.getElementById('selectedMoveLabel');if(label)label.textContent=m?`${m.name} · 기본 피해 ${m.damage} · ${costText(m.cost)}`:'기술을 선택해 주세요';}}
 function costText(cost){return Object.entries(cost||{}).map(([t,n])=>`${t}×${n}`).join(' + ')||'에너지 없음'}
-function renderOpponentMoves(){const root=document.getElementById('opponentMoveReveal');if(!root)return;if(!battle.started){root.innerHTML='<p class="sub">대전이 시작되면 AI의 기술 4개가 공개됩니다.</p>';return}const p=selectedPokemon('2'),blocked=battle.effects['2']?.blocked,moves=(battle.slots['2']||[]).map(id=>moveById(p,id)).filter(Boolean);root.innerHTML=moves.length?moves.map(m=>`<div class="item${blocked===m.id?' blocked-move':''}"><div><b>${esc(m.name)}${blocked===m.id?' · 봉쇄':''}</b><small>에너지 ${costText(m.cost)} · 기본 피해 ${m.damage}</small></div></div>`).join(''):'<p class="sub">공개할 기술이 없습니다.</p>';}
+function compactMoveDetail(m){const costs=Object.entries(m.cost||{}).filter(([,n])=>Number(n)>0).map(([type,n])=>`${type}${n}`).join(' ');return `${costs?costs+' ':''}${Number(m.damage)||0}`.trim()||'0'}
+function renderOpponentMoves(){const root=document.getElementById('opponentMoveReveal');if(!root)return;if(!battle.started){root.innerHTML='<p class="sub">대전이 시작되면 AI의 기술 4개가 공개됩니다.</p>';return}const p=selectedPokemon('2'),blocked=battle.effects['2']?.blocked,moves=(battle.slots['2']||[]).map(id=>moveById(p,id)).filter(Boolean);root.innerHTML=moves.length?moves.map(m=>'<div class="item'+(blocked===m.id?' blocked-move':'')+'"><div><b>'+esc(m.name)+(blocked===m.id?' · 봉쇄':'')+'</b><small>'+compactMoveDetail(m)+'</small></div></div>').join(''):'<p class="sub">공개할 기술이 없습니다.</p>';}
 function renderInfo(){const a=selectedPokemon('1'),b=selectedPokemon('2');document.getElementById('info1').textContent=a?`HP ${a.hp} · ${a.type} 타입 · 약점 ${a.weakness} (+20)`:'포켓몬을 선택해 주세요';document.getElementById('info2').textContent=b?`HP ${b.hp}`:'포켓몬을 선택해 주세요';}
 function renderLists(){const pl=document.getElementById('pokemonList');pl.innerHTML=db.pokemon.map(p=>`<button type="button" class="item pokemon-card-button" data-pokemon-moves="${esc(p.id)}"><span><b>${esc(p.name)}</b><small>HP ${p.hp} · ${esc(p.type)} 타입 · 약점 ${esc(p.weakness)} · 기술 ${p.moves.length}개</small></span><span aria-hidden="true">기술 보기　›</span></button>`).join('');const p=pokemon(document.getElementById('dataPokemon').value)||db.pokemon[0];document.getElementById('moveList').innerHTML=(p?.moves||[]).map(m=>`<div class="item"><div><b>${esc(m.name)}</b><small>에너지: ${costText(m.cost)} · 기본 피해 ${m.damage}${m.baseSelfDamage?' · 기본 자해 '+Number(m.baseSelfDamage):''}${m.memo?' · '+esc(m.memo):''}<br>${(m.effects||[]).map(e=>esc(formatEffectLine(e))).join(' · ')||'추가 효과 없음'}</small></div></div>`).join('');}
 function openPokemonMoves(id){const p=pokemon(id);if(!p)return;document.getElementById('pokemonMovesTitle').textContent=p.name+'의 기술';document.getElementById('pokemonMovesSummary').textContent=`HP ${p.hp} · ${p.type} 타입 · 약점 ${p.weakness} · 기술 ${p.moves.length}개`;document.getElementById('pokemonMovesContent').innerHTML=(p.moves||[]).map(m=>`<div class="item"><div><b>${esc(m.name)}</b><small>에너지: ${costText(m.cost)} · 기본 피해 ${m.damage}${m.memo?' · '+esc(m.memo):''}<br>${(m.effects||[]).map(e=>esc(formatEffectLine(e))).join(' · ')||'추가 효과 없음'}</small></div></div>`).join('')||'<div class="empty">등록된 기술이 없습니다.</div>';document.getElementById('pokemonMovesModal').classList.add('open')}
@@ -2646,6 +2647,38 @@ function showCenteredBattleResult(n,m,failed,damageParts,damage,notes){
   #battle .charikoro-direction{font-size:25px!important}
   #battle .charikoro-label{font-size:9px!important}
   #battle .dice-side-zone .energy-face{min-width:0!important}
+}
+</style>
+
+
+<style id="plakoro-battle-identity-and-move-compact-20261202">
+#battle .arena-fighter>.fighter-top h3{display:none!important}
+#battle .arena-fighter>.fighter-top{min-height:0!important;padding:0!important;margin:0!important}
+#battle .arena-fighter>.fighter-top>div{display:none!important}
+#battle .arena-fighter>.arena-identity{display:grid!important;grid-template-columns:112px minmax(0,1fr)!important;align-items:start!important;gap:12px!important;margin:8px 0!important}
+#battle .arena-fighter .arena-mon-icon{width:112px!important;height:112px!important;min-width:112px!important;align-self:start!important;overflow:visible!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#battle .arena-fighter .arena-mon-icon img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center top!important;overflow:visible!important}
+#battle .arena-fighter .arena-mon-info{align-self:start!important;justify-content:flex-start!important;align-items:stretch!important;display:flex!important;flex-direction:column!important;gap:5px!important;padding-top:1px!important;min-width:0!important}
+#battle .arena-fighter .arena-mon-info .field{margin:0!important;padding:0!important}
+#battle .arena-fighter .arena-mon-info select{display:block!important;width:100%!important;max-width:100%!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:17px!important;font-weight:900!important;line-height:1.25!important}
+#battle .arena-fighter .arena-mon-info .hp{margin:0!important;padding:0!important;font-size:22px!important;line-height:1.15!important;white-space:nowrap!important}
+#battle .arena-fighter .arena-mon-info .hpbar{width:100%!important;max-width:none!important;height:8px!important;margin:1px 0 0!important;flex:none!important}
+#battle .arena-fighter .arena-mon-info .sub{display:none!important}
+#battle .arena-fighter .move-choice small,#battle .arena-fighter .move-reveal-grid .item small{display:block!important;font-size:11px!important;font-weight:750!important;line-height:1.2!important;margin-top:3px!important;color:#687287!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis}
+#battle .arena-fighter .move-choice b,#battle .arena-fighter .move-reveal-grid .item b{display:block!important;line-height:1.2!important}
+@media(max-width:700px){
+#battle .arena-fighter>.arena-identity{grid-template-columns:104px minmax(0,1fr)!important;gap:10px!important;align-items:start!important}
+#battle .arena-fighter .arena-mon-icon{width:104px!important;height:104px!important;min-width:104px!important}
+#battle .arena-fighter .arena-mon-info{padding-top:0!important;gap:5px!important}
+#battle .arena-fighter .arena-mon-info select{font-size:15px!important}
+#battle .arena-fighter .arena-mon-info .hp{font-size:20px!important}
+#battle .arena-fighter .arena-mon-info .hpbar{height:7px!important}
+}
+@media(max-width:390px){
+#battle .arena-fighter>.arena-identity{grid-template-columns:94px minmax(0,1fr)!important;gap:8px!important}
+#battle .arena-fighter .arena-mon-icon{width:94px!important;height:94px!important;min-width:94px!important}
+#battle .arena-fighter .arena-mon-info select{font-size:14px!important}
+#battle .arena-fighter .arena-mon-info .hp{font-size:18px!important}
 }
 </style>
 
