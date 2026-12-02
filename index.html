@@ -969,7 +969,7 @@ Object.entries(canonicalBaseMoves).forEach(([name,moves])=>{
 const expansionData=[
 {name:'개굴닌자',hp:120,type:'물',weakness:'풀',moves:[
 makeMove('폭포오르기',{물:2},20,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:20}]),
-makeMove('변환베기',{물:2},20,[{type:'rerollOwnEnergy',value:1,poses:['정방향','뒤로','왼쪽','오른쪽']}],'자세 성공 시 에네코로 1개를 재굴림.'),
+makeMove('변환베기',{물:2},20,[{type:'rerollOwnEnergy',value:1,poses:['정방향','뒤로','왼쪽','오른쪽']}],'자세 성공 시 다음 자신의 턴 에네코로 1개를 재굴림.'),
 makeMove('물수리검',{물:3},0,[{type:'postureBonusRoll',rolls:3,value:20,postures:['정방향','왼쪽','오른쪽'],poses:['정방향','왼쪽','오른쪽']}],'캐릭터 주사위를 3회 추가로 굴려 정방향·좌우 성공마다 20 피해.'),
 makeMove('야습',{에스퍼:1,무색:2},20,[{poses:['정방향','뒤로'],type:'bonus',value:30}]),
 makeMove('깜짝베기',{악:1,무색:3},30,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:30}]),
@@ -994,11 +994,11 @@ makeMove('원더임팩트',{에스퍼:4},10,[{poses:['정방향','뒤로','엎�
 {name:'깜까미',hp:120,type:'악',weakness:'에스퍼',moves:[
 makeMove('할퀴기',{악:1},10,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:10}]),
 makeMove('속임수',{악:2},20,[{poses:['정방향','엎드림'],type:'bonus',value:20}]),
-makeMove('파헤치기',{악:2},30,[{type:'rerollOpponentEnergy',value:1}]),
-makeMove('꼬드기기',{악:3},20,[{type:'forceOpponentMove'}]),
+makeMove('파헤치기',{악:2},30,[{type:'rerollOpponentEnergy',value:1,poses:['정방향','뒤로','왼쪽','오른쪽']}]),
+makeMove('꼬드기기',{악:3},20,[{type:'forceOpponentMove',poses:['정방향','왼쪽','오른쪽']}]),
 makeMove('얼어붙은바람',{물:1},20,[{poses:['정방향','뒤로'],type:'bonus',value:20}]),
 makeMove('다크클로',{악:1},10,[{poses:['정방향'],type:'bonus',value:30}]),
-makeMove('넘어뜨리기',{악:2},20,[{type:'forceOpponentPosture',value:'엎드림'}]),
+makeMove('넘어뜨리기',{악:2},20,[{type:'forceOpponentPosture',value:'엎드림',poses:['정방향','뒤로','엎드림']}]),
 makeMove('악의파동',{악:3},20,[{poses:['정방향','뒤로'],type:'bonus',value:30}]),
 makeMove('주얼플래시',{악:4},50,[{type:'rerollOpponentEnergy',value:2,poses:['정방향','뒤로','왼쪽','오른쪽']}]),
 makeMove('사이코웨이브',{에스퍼:2},30,[{poses:['정방향'],type:'bonus',value:20}])
