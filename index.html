@@ -1029,7 +1029,7 @@ makeMove('번개',{번개:3},30,[{poses:['정방향'],type:'bonus',value:60}])
 ]},
 {name:'럭키',hp:120,type:'무색',weakness:'격투',moves:[
 makeMove('할퀴기',{비행:2},20,[{poses:['정방향'],type:'bonus',value:40}]),
-makeMove('찬스태클',{비행:2},20,[{type:'rerollOwnPosture',value:2,poses:['정방향']}],'다음 자신의 턴 캐릭코로 재굴림. 정방향이면 2회, 그 외 자세면 1회.'),
+makeMove('찬스태클',{비행:2},20,[{type:'rerollOwnPosture',value:2,triggerPostures:['정방향']}],'다음 자신의 턴 캐릭코로 재굴림. 정방향이면 2회, 그 외 자세면 1회.'),
 makeMove('둥글게어택',{비행:3},20,[{poses:['정방향'],type:'bonus',value:50}]),
 makeMove('드레인뺨치기',{비행:4},30,[{poses:['정방향'],type:'heal',value:50}]),
 makeMove('섀도볼',{에스퍼:1,무색:3},20,[{poses:['정방향','뒤로'],type:'bonus',value:30}]),
