@@ -494,3 +494,42 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
   assert(pvp.includes("if(roomState.players&&!roomState.players[playerId])"), 'a player removed from the room must return to the lobby');
   assert(html.includes("@media(max-height:560px)"), 'short-height devices must have a compact tutorial layout');
 }
+
+
+{
+  const vm = require('node:vm');
+  const index = fs.readFileSync('./index.html', 'utf8');
+  function readDatabaseArray(declaration) {
+    const start = index.indexOf(declaration);
+    assert(start >= 0, declaration + ' must exist');
+    const open = index.indexOf('[', start);
+    let depth = 0, quote = null, escaped = false, end = -1;
+    for (let i = open; i < index.length; i++) {
+      const ch = index[i];
+      if (quote) {
+        if (escaped) escaped = false;
+        else if (ch === '\\\\') escaped = true;
+        else if (ch === quote) quote = null;
+        continue;
+      }
+      if (ch === "'" || ch === '"' || ch === '`') { quote = ch; continue; }
+      if (ch === '[') depth++;
+      else if (ch === ']' && --depth === 0) { end = i + 1; break; }
+    }
+    assert(end > open, declaration + ' must parse');
+    return vm.runInNewContext(index.slice(open, end), {
+      makeMove: (name, cost, damage, effects = [], memo = '', base = {}) => ({ name, cost, damage, effects, memo, ...base })
+    });
+  }
+  const starter = readDatabaseArray('const starterData=[');
+  const expansion = readDatabaseArray('const expansionData=[');
+  const all = starter.concat(expansion);
+  assert.equal(starter.length, 15, 'legacy starter/expedition roster must remain intact');
+  assert.equal(expansion.length, 14, 'all new expedition, starter and evolution Pokémon must be present');
+  assert.equal(all.length, 29, 'complete Pokémon database should contain 29 Pokémon');
+  const moves = all.reduce((sum, pokemon) => sum + pokemon.moves.length, 0);
+  assert(moves >= 243, 'complete database should contain at least 243 registered move cards');
+  assert(all.some(p => p.name === '어리짱'), 'approved Korean name 어리짱 must be used');
+  assert(all.some(p => p.name === '레쿠쟈' && p.type === '드래곤'), 'Rayquaza must retain the official Dragon type');
+  console.log('Expanded database coverage passed: ' + all.length + ' Pokémon, ' + moves + ' move cards.');
+}
