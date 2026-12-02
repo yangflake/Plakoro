@@ -2563,4 +2563,90 @@ function showCenteredBattleResult(n,m,failed,damageParts,damage,notes){
 }
 </script>
 
+
+<style id="plakoro-battle-compact-labels-sprite-fit-20261202">
+/* 주사위 구역의 설명용 이름은 제거하고 주사위 결과만 남김 */
+#battle .dice-side-title,
+#battle .dice-side-zone .die-roll>small,
+#battle .charikoro-title{display:none!important}
+#battle .dice-side-zone+.dice-side-zone{margin-top:8px!important;padding-top:8px!important;border-top:0!important}
+
+/* 캐릭코로의 회색 네모 프레임을 없애고 주사위/방향 표시만 노출 */
+#battle .charikoro-column{
+  margin-top:0!important;align-self:center!important;gap:0!important;
+  width:48px!important;min-width:48px!important;flex:0 0 48px!important;
+}
+#battle .charikoro-board{
+  width:48px!important;height:auto!important;min-width:48px!important;
+  min-height:54px!important;padding:2px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:0!important;background:transparent!important;
+  color:inherit!important;overflow:visible!important;box-shadow:none!important;
+}
+#battle .charikoro-direction{font-size:30px!important;line-height:1.1!important}
+#battle .charikoro-label{font-size:10px!important;line-height:1.2!important;overflow-wrap:normal!important}
+
+/* 포켓몬 스프라이트는 테두리/배경/클리핑 없이 온전히 표시 */
+#battle .arena-mon-icon,
+#battle .arena-mon-icon.has-sprite{
+  overflow:visible!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;background:transparent!important;
+}
+#battle .arena-mon-icon img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:contain!important;
+  overflow:visible!important;filter:none!important;image-rendering:pixelated;
+}
+#battle .arena-identity{align-items:center!important;min-width:0!important}
+#battle .arena-mon-info{
+  min-width:0!important;display:flex!important;flex-direction:column!important;
+  justify-content:center!important;align-items:stretch!important;gap:5px!important;
+}
+#battle .arena-mon-info .field{margin:0!important;min-width:0!important}
+#battle .arena-mon-info select{
+  appearance:none!important;-webkit-appearance:none!important;
+  border:0!important;outline:0!important;box-shadow:none!important;
+  background:transparent!important;background-image:none!important;
+  padding:0!important;margin:0!important;width:100%!important;max-width:100%!important;
+  color:inherit!important;font-size:16px!important;font-weight:900!important;
+  line-height:1.25!important;text-overflow:ellipsis;
+}
+#battle .arena-mon-info select::-ms-expand{display:none}
+#battle .arena-mon-info .hp{
+  display:block!important;margin:1px 0 0!important;line-height:1.15!important;
+  white-space:nowrap!important;
+}
+#battle .arena-mon-info .hpbar{
+  display:block!important;position:relative!important;flex:0 0 auto!important;
+  width:100%!important;max-width:none!important;height:9px!important;
+  margin:2px 0 0!important;overflow:hidden!important;border-radius:99px!important;
+}
+#battle .arena-mon-info .hpbar span{display:block!important;height:100%!important;border-radius:99px!important}
+#battle .arena-mon-info .sub{display:none!important}
+@media(max-width:760px){
+  #battle .arena-identity{grid-template-columns:88px minmax(0,1fr)!important;gap:10px!important}
+  #battle .arena-mon-icon{width:88px!important;height:88px!important;min-width:88px!important}
+  #battle .arena-mon-info select{font-size:14px!important}
+  #battle .arena-mon-info .hp{font-size:19px!important}
+  #battle .arena-mon-info .hpbar{height:8px!important}
+  #battle .dice-side-content{gap:5px!important;align-items:center!important}
+  #battle .dice-side-zone .dice-row-inner{min-width:0!important;overflow:visible!important}
+  #battle .dice-side-zone .die-roll{min-width:0!important;flex:1 1 0!important}
+  #battle .charikoro-column{width:44px!important;min-width:44px!important;flex-basis:44px!important}
+  #battle .charikoro-board{width:44px!important;min-width:44px!important;min-height:50px!important}
+}
+@media(max-width:420px){
+  #battle .arena-identity{grid-template-columns:76px minmax(0,1fr)!important;gap:8px!important}
+  #battle .arena-mon-icon{width:76px!important;height:76px!important;min-width:76px!important}
+  #battle .arena-mon-info .hp{font-size:17px!important}
+  #battle .arena-mon-info select{font-size:13px!important}
+  #battle .arena-mon-info .hpbar{height:7px!important}
+  #battle .dice-side-content{grid-template-columns:minmax(0,1fr) 40px!important;gap:3px!important}
+  #battle .charikoro-column{width:40px!important;min-width:40px!important;flex-basis:40px!important}
+  #battle .charikoro-board{width:40px!important;min-width:40px!important;min-height:46px!important}
+  #battle .charikoro-direction{font-size:25px!important}
+  #battle .charikoro-label{font-size:9px!important}
+  #battle .dice-side-zone .energy-face{min-width:0!important}
+}
+</style>
+
 </body></html>
