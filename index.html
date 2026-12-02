@@ -2554,8 +2554,11 @@ main>.view.hidden{display:none!important}
 <script id="plakoro-centered-sequential-result-script">
 function showCenteredBattleResult(n,m,failed,damageParts,damage,notes){
  const board=document.getElementById('diceResults');if(!board)return;
+ const targetZone=document.getElementById(n==='1'?'diceZone2':'diceZone1');
  let panel=document.getElementById('battleResultCenter');
- if(!panel){panel=document.createElement('div');panel.id='battleResultCenter';panel.className='battle-result-center';board.appendChild(panel)}
+ if(!panel){panel=document.createElement('div');panel.id='battleResultCenter';panel.className='battle-result-center'}
+ if(targetZone&&panel.parentElement!==targetZone)targetZone.appendChild(panel);
+ else if(!targetZone&&panel.parentElement!==board)board.appendChild(panel);
  panel.innerHTML='<div class="battle-result-side">'+(n==='1'?'내 포켓몬':'상대 포켓몬')+'</div>'+
  '<div class="battle-result-title">「'+esc(m.name)+'」'+(failed?' 공격 실패!':' 공격!')+'</div>'+
  '<div class="battle-result-damage">'+(failed?'피해 0':(damageParts.filter(v=>v>0).length?damageParts.filter(v=>v>0).join(' + ')+' = ':'')+damage+' 피해')+'</div>'+
@@ -2682,4 +2685,52 @@ function showCenteredBattleResult(n,m,failed,damageParts,damage,notes){
 }
 </style>
 
+
+<style id="plakoro-sprite-top-identity-and-opposite-damage-overlay-20261202">
+/* 포켓몬 이름과 HP를 스프라이트 위쪽에 배치 */
+#battle .arena-fighter>.arena-identity{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:5px!important;margin:8px 0!important;
+}
+#battle .arena-fighter>.arena-identity>.arena-mon-info{
+ order:0!important;width:100%!important;flex:0 0 auto!important;
+ display:flex!important;flex-direction:column!important;gap:3px!important;
+}
+#battle .arena-fighter>.arena-identity>.arena-mon-icon{
+ order:1!important;align-self:center!important;
+ width:112px!important;height:112px!important;min-width:112px!important;
+ margin:0 auto!important;
+}
+#battle .arena-fighter .arena-mon-info select{font-size:16px!important;line-height:1.2!important}
+#battle .arena-fighter .arena-mon-info .hp{font-size:21px!important;line-height:1.1!important}
+#battle .arena-fighter .arena-mon-info .hpbar{height:8px!important;margin-top:1px!important}
+@media(max-width:700px){
+ #battle .arena-fighter>.arena-identity{gap:4px!important}
+ #battle .arena-fighter>.arena-identity>.arena-mon-icon{width:108px!important;height:108px!important;min-width:108px!important}
+ #battle .arena-fighter .arena-mon-info select{font-size:14px!important}
+ #battle .arena-fighter .arena-mon-info .hp{font-size:19px!important}
+}
+@media(max-width:390px){
+ #battle .arena-fighter>.arena-identity>.arena-mon-icon{width:98px!important;height:98px!important;min-width:98px!important}
+}
+/* 데미지 팝업은 공격자 반대편의 에네코로 영역 위에 겹쳐 표시 */
+#battle .dice-side-zone{position:relative!important}
+#battle .dice-side-zone .battle-result-center{
+ position:absolute!important;z-index:50!important;
+ left:6px!important;right:6px!important;top:50%!important;
+ width:auto!important;max-width:none!important;
+ transform:translateY(-50%)!important;
+ padding:10px 12px!important;
+ background:rgba(18,24,38,.97)!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.34)!important;
+}
+#battle .dice-side-zone .battle-result-center .battle-result-side{font-size:12px!important}
+#battle .dice-side-zone .battle-result-center .battle-result-title{font-size:clamp(15px,3vw,20px)!important}
+#battle .dice-side-zone .battle-result-center .battle-result-damage{font-size:clamp(20px,4vw,27px)!important}
+#battle .dice-side-zone .battle-result-center .battle-result-effects{font-size:11px!important}
+@media(max-width:420px){
+ #battle .dice-side-zone .battle-result-center{left:4px!important;right:4px!important;padding:8px 7px!important}
+ #battle .dice-side-zone .battle-result-center .battle-result-effects{font-size:10px!important}
+}
+</style>
 </body></html>
