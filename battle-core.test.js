@@ -528,7 +528,7 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
   assert.equal(expansion.length, 14, 'all new expedition, starter and evolution Pokémon must be present');
   assert.equal(all.length, 29, 'complete Pokémon database should contain 29 Pokémon');
   const moves = all.reduce((sum, pokemon) => sum + pokemon.moves.length, 0);
-  const totalRegisteredMoves = (index.match(/makeMove\\(/g) || []).length;
+  const totalRegisteredMoves = (index.match(/makeMove\(/g) || []).length;
   assert(totalRegisteredMoves >= 243, 'complete database should contain at least 243 registered move cards including canonical additions merged into starter records');
   assert(all.some(p => p.name === '어리짱'), 'approved Korean name 어리짱 must be used');
   assert(all.some(p => p.name === '레쿠쟈' && p.type === '드래곤'), 'Rayquaza must retain the official Dragon type');
