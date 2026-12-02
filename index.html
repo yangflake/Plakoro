@@ -969,7 +969,7 @@ Object.entries(canonicalBaseMoves).forEach(([name,moves])=>{
 const expansionData=[
 {name:'개굴닌자',hp:120,type:'물',weakness:'풀',moves:[
 makeMove('폭포오르기',{물:2},20,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:20}]),
-makeMove('변환베기',{물:2},20,[{type:'rerollOwnEnergy',value:1,poses:['정방향','뒤로','왼쪽','오른쪽']}],'자세 성공 시 다음 자신의 턴 에네코로 1개를 재굴림.'),
+makeMove('변환베기',{물:2},20,[{type:'customizeEnergyDie',poses:['정방향','뒤로','왼쪽','오른쪽']}],'자세 성공 시 에네코로 1개의 커스텀칩을 원하는 구성으로 변경.'),
 makeMove('물수리검',{물:3},0,[{type:'postureBonusRoll',rolls:3,value:20,postures:['정방향','왼쪽','오른쪽'],poses:['정방향','왼쪽','오른쪽']}],'캐릭터 주사위를 3회 추가로 굴려 정방향·좌우 성공마다 20 피해.'),
 makeMove('야습',{에스퍼:1,무색:2},20,[{poses:['정방향','뒤로'],type:'bonus',value:30}]),
 makeMove('깜짝베기',{악:1,무색:3},30,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:30}]),
