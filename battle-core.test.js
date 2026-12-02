@@ -207,7 +207,7 @@ assert.deepEqual(core.poseInfo('물구나무'), ['🔄', '물구나무']);
 {
   const html = fs.readFileSync('./index.html', 'utf8');
   const coreSource = fs.readFileSync('./battle-core.js', 'utf8');
-  const pokemonTypes = new Set(['풀', '불꽃', '물', '번개', '무색', '에스퍼', '악', '격투', '강철', '비행', 'application/json']);
+  const pokemonTypes = new Set(['풀', '불꽃', '물', '번개', '무색', '에스퍼', '악', '격투', '강철', '비행', '드래곤', 'application/json']);
   const usedEffects = [...html.matchAll(/type\s*:\s*['"]([^'"]+)['"]/g)]
     .map(match => match[1])
     .filter(type => !pokemonTypes.has(type));
