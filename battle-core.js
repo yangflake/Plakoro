@@ -41,7 +41,6 @@
   if(failed){damage=0;notes.push('공격 실패')}
   // Failed attacks must not consume one-hit defensive states.
   if(!failed&&Array.isArray(targetEffects.immunePostures)&&targetEffects.immunePostures.length){if(targetEffects.immunePostures.includes(input.posture)){damage=0;notes.push('자세 조건 피해 무효')}targetEffects.immunePostures=[]}
-  if(!failed&&targetEffects.immuneUnder!==undefined&&damage<=Number(targetEffects.immuneUnder)){damage=0;notes.push('피해 '+targetEffects.immuneUnder+' 이하 무효');targetEffects.immuneUnder=null}
   if(!failed&&targetEffects.immuneNext){damage=0;notes.push('피해 무효');targetEffects.immuneNext=false}
   if(!failed&&targetEffects.reduce){
    var reduction=Number(targetEffects.reduce||0);
@@ -52,6 +51,7 @@
   if(!failed&&damage>0&&!input.ignoreWeakness&&type&&input.weakness===type){
    damage+=20;notes.push('약점 피해 +20');
   }
+  if(!failed&&targetEffects.immuneUnder!==undefined&&targetEffects.immuneUnder!==null){if(damage<=Number(targetEffects.immuneUnder)){damage=0;notes.push('피해 '+targetEffects.immuneUnder+' 이하 무효')}targetEffects.immuneUnder=null}
   return {damage:damage,notes:notes,failed:failed};
  }
  function applyMoveEffects(ctx){
@@ -114,6 +114,7 @@
   if(!failed && move && move.name==='대폭발' && ['정방향','정위치','서기'].includes(String(posture||'').trim())){
    if(selfDamage>0){selfDamage=0;notes.push('대폭발 정방향 효과: 기본 효과 무효 · 자신이 받는 자해 피해 120 무효')}
   }
+  if(failed){damage=0;damageParts=[];heal=0;selfDamage=0}
   return {damage:damage,damageParts:damageParts,heal:heal,selfDamage:selfDamage,failed:failed,roll:roll,counts:counts,notes:notes};
  }
  root.PlakoroBattleCore={rollCounts:rollCounts,canPay:canPay,pose:pose,attackType:attackType,poseInfo:poseInfo,validateMove:validateMove,diceCount:diceCount,applyDamageRules:applyDamageRules,applyMoveEffects:applyMoveEffects};
