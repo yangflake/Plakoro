@@ -3,7 +3,7 @@
  'use strict';
  function esc(value){return String(value==null?'':value).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  var iconFiles={풀:'kusa',불꽃:'hono',물:'mizu',번개:'kami',에스퍼:'chou',초능력:'chou',격투:'tou',악:'aku',강철:'haga',드래곤:'dora',비행:'sora',무색:'mu'};
- function costIcons(cost){return Object.keys(cost||{}).filter(function(type){return Number(cost[type])>0}).map(function(type){var count=Number(cost[type])||0,file=iconFiles[type]||'mu';return '<span class="move-cost-type"><img class="move-type-icon" src="https://kyoganken.sakura.ne.jp/plakoro/img0/'+file+'.jpg" alt="'+esc(type)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><small>×'+count+'</small></span>'}).join('')}
+ function costIcons(cost){return Object.keys(cost||{}).filter(function(type){return Number(cost[type])>0}).map(function(type){var count=Number(cost[type])||0,file=iconFiles[type]||'mu';return '<span class="move-cost-type"><img class="move-type-icon" src="assets/energy-icons.svg#'+file+'" alt="'+esc(type)+'" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true"><small>×'+count+'</small></span>'}).join('')}
  function render(rootEl,moves,selected,options){
   if(!rootEl)return;
   options=options||{};
