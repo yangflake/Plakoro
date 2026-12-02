@@ -106,6 +106,7 @@
     case 'forceOpponentMove': if(ctx.chooseOpponentMove){var forced=ctx.chooseOpponentMove();if(forced){targetEffects.forcedMove=forced.id||forced.name;notes.push('상대 다음 턴 기술 지정: '+forced.name)}}break;
     case 'rerollOwnPosture': {var rerolls=Number(e.value||1);if(e.triggerPostures&&e.triggerPostures.length&&!e.triggerPostures.includes(posture))rerolls=Math.max(1,rerolls-1);own.nextPostureRerolls=Math.max(Number(own.nextPostureRerolls||0),rerolls);notes.push('다음 자신의 턴 캐릭코로 재굴림 '+rerolls+'회');break}
     case 'rerollOwnEnergy': own.nextEnergyRerolls=Math.max(Number(own.nextEnergyRerolls||0),Number(e.value||1));notes.push('다음 자신의 턴 에네코로 재굴림 '+Number(e.value||1)+'개');break;
+    case 'customizeEnergyDie': own.customizeEnergyDie=true;notes.push('에네코로 1개의 커스텀칩 변경 가능');break;
     case 'postureBonusRoll': if(ctx.rollPostures){var ps2=ctx.rollPostures(Number(e.rolls||3));var hits2=ps2.filter(function(p){return (e.postures||[]).includes(p)});var pb=hits2.length*Number(e.value||0);damage+=pb;if(pb)damageParts.push(pb);notes.push('추가 캐릭코로 '+ps2.length+'회: '+hits2.length+'회 성공 × '+Number(e.value||0)+' = +'+pb)}break;
    }
   });
