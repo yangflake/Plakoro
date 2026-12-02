@@ -37,8 +37,11 @@
  function applyDamageRules(input){
   var damage=Math.max(0,Number(input.damage)||0),notes=[];
   var failed=!!input.failed,targetEffects=input.targetEffects||(input.targetEffects={});
+  if(!failed&&Array.isArray(targetEffects.failPostures)&&targetEffects.failPostures.includes(input.posture)){failed=true;notes.push('지정 자세 조건: 기술 실패')}
   if(failed){damage=0;notes.push('공격 실패')}
   // Failed attacks must not consume one-hit defensive states.
+  if(!failed&&Array.isArray(targetEffects.immunePostures)&&targetEffects.immunePostures.length){if(targetEffects.immunePostures.includes(input.posture)){damage=0;notes.push('자세 조건 피해 무효')}targetEffects.immunePostures=[]}
+  if(!failed&&targetEffects.immuneUnder!==undefined&&damage<=Number(targetEffects.immuneUnder)){damage=0;notes.push('피해 '+targetEffects.immuneUnder+' 이하 무효');targetEffects.immuneUnder=null}
   if(!failed&&targetEffects.immuneNext){damage=0;notes.push('피해 무효');targetEffects.immuneNext=false}
   if(!failed&&targetEffects.reduce){
    var reduction=Number(targetEffects.reduce||0);
@@ -49,7 +52,7 @@
   if(!failed&&damage>0&&!input.ignoreWeakness&&type&&input.weakness===type){
    damage+=20;notes.push('약점 피해 +20');
   }
-  return {damage:damage,notes:notes};
+  return {damage:damage,notes:notes,failed:failed};
  }
  function applyMoveEffects(ctx){
   var move=ctx.move,own=ctx.own,targetEffects=ctx.targetEffects,notes=ctx.notes,damage=Number(ctx.damage)||0,damageParts=ctx.damageParts,heal=Number(ctx.heal)||0,selfDamage=Number(ctx.selfDamage)||0,failed=!!ctx.failed,roll=ctx.roll||[],counts=ctx.counts||rollCounts(roll),posture=ctx.posture;
@@ -91,6 +94,19 @@
     case 'repeat': {var total=Object.keys(counts).reduce(function(sum,k){return sum+Number(counts[k]||0)},0),extra=Math.max(0,total-1)*(Number(move.damage)||0);damage+=extra;if(extra)damageParts.push(extra);notes.push('에네코로 결과에 따른 반복 공격');break}
     case 'diceCountBonus': var db=roll.length*Number(e.value||0);damage+=db;if(db)damageParts.push(db);notes.push('굴린 에네코로 수 피해 +'+db);break;
     case 'extraRoll': if(ctx.rollExtra){var extraRoll=ctx.rollExtra();roll=roll.concat(extraRoll);counts=rollCounts(roll);notes.push('추가 에네코로 '+extraRoll.map(function(x){return x.join('+')}).join('/'))}break;
+    case 'bonusByEnergy': {var ec=Number(counts[e.energyType||e.type]||0)*Number(e.value||0);if(ec){damage+=ec;damageParts.push(ec)}notes.push((e.energyType||e.type||'에너지')+' 에너지 수 추가 피해 +'+ec);break}
+    case 'healByEnergy': {var hc=Number(counts[e.energyType||e.type]||0)*Number(e.value||0);if(hc)heal+=hc;notes.push((e.energyType||e.type||'에너지')+' 에너지 수 회복 +'+hc);break}
+    case 'reduceByEnergy': {var rc=Number(counts[e.energyType||e.type]||0)*Number(e.value||0);if(rc){own.reduce=(own.reduce||0)+rc}notes.push('다음 상대 턴 피해 감소 -'+rc);break}
+    case 'bonusIfTargetType': if(ctx.targetType===(e.targetType||'드래곤')){damage+=Number(e.value||0);damageParts.push(Number(e.value||0));notes.push('상대 타입 조건 추가 피해 +'+e.value)}break;
+    case 'bonusIfNoDamageLastTurn': if(Number(own.lastDamageReceived||0)===0){damage+=Number(e.value||0);damageParts.push(Number(e.value||0));notes.push('직전 턴 피해 없음: 추가 피해 +'+e.value)}else notes.push('직전 턴 피해를 받아 추가 피해 없음');own.lastDamageReceived=0;break;
+    case 'immuneUnder': targetEffects.immuneUnder=Number(e.value||0);notes.push('다음 상대 턴 피해 '+e.value+' 이하 무효');break;
+    case 'immuneOnPostures': targetEffects.immunePostures=(e.postures||[]).slice();notes.push('다음 상대 턴 특정 자세 피해 무효');break;
+    case 'failOnPostures': targetEffects.failPostures=(e.postures||[]).slice();notes.push('다음 상대 턴 특정 자세 기술 실패');break;
+    case 'rerollOpponentEnergy': targetEffects.rerollEnergyCount=Number(e.value||1);notes.push('상대 다음 턴 에네코로 '+Number(e.value||1)+'개 재굴림');break;
+    case 'forceOpponentMove': if(ctx.chooseOpponentMove){var forced=ctx.chooseOpponentMove();if(forced){targetEffects.forcedMove=forced.id||forced.name;notes.push('상대 다음 턴 기술 지정: '+forced.name)}}break;
+    case 'rerollOwnPosture': own.nextPostureRerolls=Math.max(Number(own.nextPostureRerolls||0),Number(e.value||1));notes.push('다음 자신의 턴 캐릭코로 재굴림 '+Number(e.value||1)+'회');break;
+    case 'rerollOwnEnergy': own.nextEnergyRerolls=Math.max(Number(own.nextEnergyRerolls||0),Number(e.value||1));notes.push('다음 자신의 턴 에네코로 재굴림 '+Number(e.value||1)+'개');break;
+    case 'postureBonusRoll': if(ctx.rollPostures){var ps2=ctx.rollPostures(Number(e.rolls||3));var hits2=ps2.filter(function(p){return (e.postures||[]).includes(p)});var pb=hits2.length*Number(e.value||0);damage+=pb;if(pb)damageParts.push(pb);notes.push('추가 캐릭코로 '+ps2.length+'회: '+hits2.length+'회 성공 × '+Number(e.value||0)+' = +'+pb)}break;
    }
   });
   // 메타그로스의 대폭발은 정방향일 때 기본 자해 피해 120을 반드시 무효화한다.
