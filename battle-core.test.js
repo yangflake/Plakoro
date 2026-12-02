@@ -577,7 +577,7 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
 {
   const own = {};
   const { result } = run(
-    { type: 'rerollOwnPosture', value: 2, poses: ['정방향'] },
+    { type: 'rerollOwnPosture', value: 2, triggerPostures: ['정방향'] },
     { own, posture: '정방향' }
   );
   assert.equal(own.nextPostureRerolls, 2, 'upright trigger should grant two posture rerolls');
