@@ -1069,8 +1069,8 @@ makeMove('진화찬스!',{},0,[],'진화 주사위와 캐릭터 주사위를 함
 makeMove('파워드레인',{풀:5},30,[{poses:['정방향','뒤로','왼쪽','오른쪽'],type:'opponentDice',value:-2}]),
 makeMove('광합성',{풀:5},0,[{poses:[],type:'heal',value:20},{poses:['정방향','엎드림'],type:'heal',value:40}]),
 makeMove('리프스톰',{풀:6},50,[{poses:['정방향','뒤로'],type:'bonus',value:50}]),
-makeMove('블라섬토네이도',{무색:7},40,[],'효과: 정방향·뒤로면 에네코로의 풀 에너지 수 ×10만큼 HP 회복.'),
-makeMove('포이즌윕',{악:1,무색:5},40,[],'효과: 정방향·뒤로·좌우면 다음 상대 턴 해당 기술 사용 불가.')
+makeMove('블라섬토네이도',{무색:7},40,[{type:'healByEnergy',energyType:'풀',value:10,poses:['정방향','뒤로']}]),
+makeMove('포이즌윕',{악:1,무색:5},40,[{type:'blockMove',poses:['정방향','뒤로','왼쪽','오른쪽']}])
 ]},
 {name:'리자드',hp:150,type:'불꽃',weakness:'물',evolutionFrom:'파이리',evolutionStage:1,moves:[
 makeMove('불뿜기',{불꽃:3},20,[{poses:['정방향','뒤로'],type:'bonus',value:40}]),
