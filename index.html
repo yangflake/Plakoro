@@ -970,12 +970,12 @@ const expansionData=[
 {name:'개굴닌자',hp:120,type:'물',weakness:'풀',moves:[
 makeMove('폭포오르기',{물:2},20,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:20}]),
 makeMove('변환베기',{물:2},20,[{type:'rerollOwnEnergy',value:1,poses:['정방향','뒤로','왼쪽','오른쪽']}],'자세 성공 시 에네코로 1개를 재굴림.'),
-makeMove('물수리검',{물:3},0,[{type:'postureBonusRoll',rolls:3,value:20,postures:['정방향','왼쪽','오른쪽']}],'캐릭터 주사위를 3회 추가로 굴려 정방향·좌우 성공마다 20 피해.'),
+makeMove('물수리검',{물:3},0,[{type:'postureBonusRoll',rolls:3,value:20,postures:['정방향','왼쪽','오른쪽'],poses:['정방향','왼쪽','오른쪽']}],'캐릭터 주사위를 3회 추가로 굴려 정방향·좌우 성공마다 20 피해.'),
 makeMove('야습',{에스퍼:1,무색:2},20,[{poses:['정방향','뒤로'],type:'bonus',value:30}]),
 makeMove('깜짝베기',{악:1,무색:3},30,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:30}]),
 makeMove('물대포',{물:1},10,[{poses:['정방향','뒤로'],type:'bonus',value:20}]),
 makeMove('안개베기',{물:2},20,[{poses:['정방향'],type:'bonus',value:40}]),
-makeMove('분신술',{물:4},0,[{type:'postureBonusRoll',rolls:2,value:40,postures:['정방향','왼쪽','오른쪽']}],'캐릭터 주사위를 2회 추가로 굴려 정방향·좌우 성공마다 40 피해.'),
+makeMove('분신술',{물:4},0,[{type:'postureBonusRoll',rolls:2,value:40,postures:['정방향','왼쪽','오른쪽'],poses:['정방향','왼쪽','오른쪽']}],'캐릭터 주사위를 2회 추가로 굴려 정방향·좌우 성공마다 40 피해.'),
 makeMove('풀베기',{풀:1,무색:2},20,[{poses:['정방향','뒤로'],type:'bonus',value:30}]),
 makeMove('안다리걸기',{격투:1,무색:2},20,[{poses:['정방향','왼쪽','오른쪽'],type:'bonus',value:20}])
 ]},
@@ -1000,18 +1000,18 @@ makeMove('얼어붙은바람',{물:1},20,[{poses:['정방향','뒤로'],type:'bo
 makeMove('다크클로',{악:1},10,[{poses:['정방향'],type:'bonus',value:30}]),
 makeMove('넘어뜨리기',{악:2},20,[{type:'forceOpponentPosture',value:'엎드림'}]),
 makeMove('악의파동',{악:3},20,[{poses:['정방향','뒤로'],type:'bonus',value:30}]),
-makeMove('주얼플래시',{악:4},50,[{type:'rerollOpponentEnergy',value:2}]),
+makeMove('주얼플래시',{악:4},50,[{type:'rerollOpponentEnergy',value:2,poses:['정방향','뒤로','왼쪽','오른쪽']}]),
 makeMove('사이코웨이브',{에스퍼:2},30,[{poses:['정방향'],type:'bonus',value:20}])
 ]},
 {name:'보스로라',hp:120,type:'강철',weakness:'격투',moves:[
 makeMove('메탈클로',{강철:1},10,[{poses:['정방향'],type:'bonus',value:30}]),
 makeMove('강철머리',{강철:2},10,[{poses:['정방향','왼쪽','오른쪽'],type:'bonus',value:20}]),
-makeMove('타이런트실드',{강철:3},30,[{type:'immuneUnder',value:40}]),
+makeMove('타이런트실드',{강철:3},30,[{type:'immuneUnder',value:40,poses:['정방향','뒤로','엎드림']}]),
 makeMove('돌격',{강철:4},40,[{poses:['정방향','뒤로'],type:'bonus',value:40},{poses:['물구나무','엎드림'],type:'selfDamage',value:40}]),
 makeMove('바위봉쇄',{격투:1,무색:3},30,[{poses:['정방향','뒤로','엎드림'],type:'opponentDice',value:-1}]),
 makeMove('부딪치기',{강철:1},10,[{poses:['정방향','뒤로','왼쪽','오른쪽'],type:'bonus',value:10}]),
-makeMove('강철몸',{강철:2},20,[{type:'immuneUnder',value:30}]),
-makeMove('파워풀스틸',{강철:3},20,[{type:'bonusIfNoDamageLastTurn',value:40}]),
+makeMove('강철몸',{강철:2},20,[{type:'immuneUnder',value:30,poses:['정방향','뒤로','왼쪽','오른쪽']}]),
+makeMove('파워풀스틸',{강철:3},20,[{type:'bonusIfNoDamageLastTurn',value:40,poses:['정방향','왼쪽','오른쪽']}]),
 makeMove('아이언헤드',{강철:3},30,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:20}]),
 makeMove('냉동펀치',{물:1,무색:3},20,[{poses:['정방향','왼쪽','오른쪽'],type:'bonus',value:20}])
 ]},
@@ -1024,7 +1024,7 @@ makeMove('드래곤플레임',{불꽃:2,무색:2},40,[{poses:['정방향','왼�
 makeMove('회오리',{번개:1},10,[{poses:['정방향','뒤로','왼쪽','오른쪽'],type:'bonus',value:10}]),
 makeMove('드래곤클로',{불꽃:1,번개:1},20,[{poses:['정방향','뒤로'],type:'bonus',value:30}]),
 makeMove('드래곤테일',{불꽃:1,번개:2},30,[{poses:['정방향','왼쪽','오른쪽'],type:'bonus',value:20}]),
-makeMove('드래곤버스트',{불꽃:1,무색:3},10,[{type:'bonusByEnergy',energyType:'번개',value:20}]),
+makeMove('드래곤버스트',{불꽃:1,무색:3},10,[{type:'bonusByEnergy',energyType:'번개',value:20,poses:['정방향','뒤로']}]),
 makeMove('번개',{번개:3},30,[{poses:['정방향'],type:'bonus',value:60}])
 ]},
 {name:'럭키',hp:120,type:'무색',weakness:'격투',moves:[
@@ -1035,19 +1035,19 @@ makeMove('드레인뺨치기',{비행:4},30,[{poses:['정방향'],type:'heal',va
 makeMove('섀도볼',{에스퍼:1,무색:3},20,[{poses:['정방향','뒤로'],type:'bonus',value:30}]),
 makeMove('손바닥치기',{비행:1},10,[{poses:['정방향'],type:'bonus',value:40}]),
 makeMove('알낳기',{비행:2},0,[{poses:[],type:'heal',value:20},{poses:['정방향'],type:'heal',value:100}]),
-makeMove('럭키펀치',{비행:3},30,[{type:'rerollOwnPosture',value:1}]),
+makeMove('럭키펀치',{비행:3},30,[{type:'rerollOwnPosture',value:1,poses:['정방향']}]),
 makeMove('들이받기',{비행:4},40,[{poses:['정방향'],type:'bonus',value:60}]),
 makeMove('화염방사',{불꽃:1,무색:3},30,[{poses:['정방향'],type:'bonus',value:30},{poses:['물구나무'],type:'diceShift',selfNext:-1}])
 ]},
 {name:'파비코리',hp:120,type:'비행',weakness:'물',moves:[
 makeMove('쪼기',{비행:1},10,[{poses:['정방향','뒤로'],type:'bonus',value:20}]),
-makeMove('둥실둥실비행',{비행:2},20,[{type:'immuneOnPostures',postures:['왼쪽','오른쪽']}]),
+makeMove('둥실둥실비행',{비행:2},20,[{type:'immuneOnPostures',postures:['왼쪽','오른쪽'],poses:['정방향','왼쪽','오른쪽']}]),
 makeMove('날개쉬기',{비행:2},0,[{poses:[],type:'heal',value:20},{poses:['정방향','왼쪽','오른쪽'],type:'heal',value:20}]),
 makeMove('제비반환',{비행:3},30,[{poses:['정방향','뒤로'],type:'bonus',value:20}]),
-makeMove('공중날기',{비행:3},40,[{type:'immuneOnPostures',postures:['정방향','왼쪽','오른쪽']},{type:'failOnPostures',postures:['물구나무','뒤로','엎드림']}]),
+makeMove('공중날기',{비행:3},40,[{type:'immuneNext',poses:['정방향','왼쪽','오른쪽']},{type:'failMove',poses:['물구나무','뒤로','엎드림']}]),
 makeMove('갓버드',{비행:4},30,[{poses:['정방향','뒤로'],type:'bonus',value:50},{poses:['물구나무','엎드림'],type:'diceShift',selfNext:-2}]),
-makeMove('문포스',{에스퍼:1,무색:3},30,[{type:'bonusIfTargetType',targetType:'드래곤',value:40}]),
-makeMove('졸음노래',{비행:3},20,[{type:'failOnPostures',postures:['엎드림','왼쪽','오른쪽']}],'다음 상대 턴 엎드림·좌우 자세면 기술 실패.')
+makeMove('문포스',{에스퍼:1,무색:3},30,[{type:'bonusIfTargetType',targetType:'드래곤',value:40,poses:['정방향','왼쪽','오른쪽']}]),
+makeMove('졸음노래',{비행:3},20,[{type:'failOnPostures',postures:['엎드림','왼쪽','오른쪽'],poses:['정방향','뒤로']}],'다음 상대 턴 엎드림·좌우 자세면 기술 실패.')
 ]},
 {name:'망나뇽',hp:120,type:'드래곤',weakness:'드래곤',moves:[
 makeMove('용의파동',{물:1,번개:1},20,[{poses:['정방향','뒤로'],type:'bonus',value:30},{poses:['물구나무','엎드림'],type:'diceShift',selfNext:-1}]),
@@ -1055,13 +1055,13 @@ makeMove('발톱으로베기',{번개:2},20,[{poses:['정방향','왼쪽','오�
 makeMove('내리찍기',{물:3},20,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:30}]),
 makeMove('드래곤블라스트',{물:3,번개:2},60,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:40}]),
 makeMove('스케일프레스',{물:2,무색:2},30,[{poses:['정방향','뒤로'],type:'reduceSelfNext',value:50}]),
-makeMove('허리케인테일',{번개:2,무색:2},20,[{type:'postureBonusRoll',rolls:3,value:20,postures:['정방향','왼쪽','오른쪽']}]),
+makeMove('허리케인테일',{번개:2,무색:2},20,[{type:'postureBonusRoll',rolls:3,value:20,postures:['정방향','왼쪽','오른쪽'],poses:['정방향','왼쪽','오른쪽']}]),
 makeMove('신속',{무색:4},30,[{poses:['정방향'],type:'bonus',value:40}]),
 makeMove('스톰콜',{물:2,번개:2},30,[{poses:['정방향'],type:'diceShift',selfNext:2}])
 ]},
 {name:'이상해풀',hp:150,type:'풀',weakness:'불꽃',evolutionFrom:'이상해씨',evolutionStage:1,moves:[
 makeMove('리프태클',{풀:3},20,[{poses:['정방향','뒤로','왼쪽','오른쪽'],type:'bonus',value:20}]),
-makeMove('수면가루',{풀:4},20,[{type:'failOnPostures',postures:['엎드림','왼쪽','오른쪽']}]),
+makeMove('수면가루',{풀:4},20,[{type:'failOnPostures',postures:['엎드림','왼쪽','오른쪽'],poses:['정방향','왼쪽','오른쪽']}]),
 makeMove('메가드레인',{풀:5},40,[{poses:['정방향','뒤로'],type:'heal',value:50}]),
 makeMove('진화찬스!',{},0,[],'진화 주사위와 캐릭터 주사위를 함께 굴린다. 진화 성공 시 이상해꽃으로 진화하고 HP +30. 정방향이면 자신의 턴을 한 번 더 진행.',{evolutionMove:true})
 ]},
@@ -1074,7 +1074,7 @@ makeMove('포이즌윕',{악:1,무색:5},40,[{type:'blockMove',poses:['정방향
 ]},
 {name:'리자드',hp:150,type:'불꽃',weakness:'물',evolutionFrom:'파이리',evolutionStage:1,moves:[
 makeMove('불뿜기',{불꽃:3},20,[{poses:['정방향','뒤로'],type:'bonus',value:40}]),
-makeMove('뜨거운연막',{불꽃:4},30,[{type:'failOnPostures',postures:['물구나무','엎드림']}]),
+makeMove('뜨거운연막',{불꽃:4},30,[{type:'failOnPostures',postures:['물구나무','엎드림'],poses:['왼쪽','오른쪽']}]),
 makeMove('플레어테일',{불꽃:5},50,[{type:'bonus',value:30,poses:['정방향','뒤로']},{type:'failMove',poses:['물구나무','엎드림']}]),
 makeMove('진화찬스!',{},0,[],'진화 주사위와 캐릭터 주사위를 함께 굴린다. 진화 성공 시 리자몽으로 진화하고 HP +30. 정방향이면 자신의 턴을 한 번 더 진행.',{evolutionMove:true})
 ]},
@@ -1093,7 +1093,7 @@ makeMove('진화찬스!',{},0,[],'진화 주사위와 캐릭터 주사위를 함
 ]},
 {name:'거북왕',hp:180,type:'물',weakness:'번개',evolutionFrom:'어니부기',evolutionStage:2,moves:[
 makeMove('껍질스트라이크',{물:4},30,[{poses:['정방향','엎드림','왼쪽','오른쪽'],type:'reduceSelfNext',value:30}]),
-makeMove('더블런처',{물:5},0,[{type:'postureBonusRoll',rolls:2,value:50,postures:['정방향','뒤로','엎드림']}]),
+makeMove('더블런처',{물:5},0,[{type:'postureBonusRoll',rolls:2,value:50,postures:['정방향','뒤로','엎드림'],poses:['정방향','뒤로','엎드림']}]),
 makeMove('하이드로앵거',{물:6},40,[{poses:['정방향','뒤로','엎드림'],type:'lowHpBonus',value:80,threshold:50}]),
 makeMove('격류셸터',{무색:7},40,[{type:'reduceByEnergy',energyType:'물',value:10,poses:['정방향','뒤로','엎드림']}]),
 makeMove('기합구슬',{격투:1,무색:5},80,[{type:'bonus',value:20,poses:['정방향','뒤로']},{type:'failMove',poses:['물구나무','엎드림','왼쪽','오른쪽']}])
