@@ -1404,7 +1404,7 @@ if(!restoreTowerProgress())renderAll();
  };
  const firstTurn=$('firstTurnConfirm'),originalFirstTurn=firstTurn.onclick;
  firstTurn.onclick=async function(e){
-  if(guided&&stage===4){if(typeof originalFirstTurn==='function')await originalFirstTurn.call(this,e);if(guided){stage=5;showCoach('#rollAttack','이번 턴에 쓸 기술을 골라요','첫 행동은 에네코로 2개예요. 그래서 이번에는 에너지 비용이 2개인 잎날가르기를 선택해 볼게요. 에네코로 결과가 기술 비용을 채우면 기술이 발동해요.','기술 선택 열기',()=>$('rollAttack').click())}return}
+  if(guided&&stage===4){if(typeof originalFirstTurn==='function')await originalFirstTurn.call(this,e);if(guided){stage=5;showCoach('#inlineMovePicker','이번 턴에 쓸 기술을 골라요','내 포켓몬 옆에 표시되는 기술 4개 중 하나를 선택해요. 첫 행동은 에네코로 2개라서 이번에는 에너지 비용이 2개인 잎날가르기를 고를게요.','기술 목록 확인',()=>openMovePicker('turn'))}return}
   if(typeof originalFirstTurn==='function')return originalFirstTurn.call(this,e)
  };
  const originalOpenMovePicker=openMovePicker;
@@ -2342,11 +2342,15 @@ main>.view.hidden{display:none!important}
  #battle .arena-player>.setup-move-selection{grid-area:setup}
 }
 @media(max-width:760px){
- #battle .arena-player{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"head" "identity" "commands" "setup"!important;gap:7px!important}
+ #battle .arena-player{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important;grid-template-areas:"head head" "identity commands" "setup setup"!important;gap:7px!important}
  #battle .arena-player>.fighter-top{grid-area:head}
  #battle .arena-player>.arena-identity{grid-area:identity}
  #battle .arena-player>.inline-turn-picker{grid-area:commands}
  #battle .arena-player>.setup-move-selection{grid-area:setup}
+ #battle .arena-player>.arena-identity{grid-template-columns:40px minmax(0,1fr)!important;gap:5px!important;min-width:0}
+ #battle .arena-player .arena-mon-icon{width:40px!important;height:40px!important}
+ #battle .arena-player .arena-mon-info .hp{font-size:13px!important}
+ #battle .arena-player .arena-mon-info .hpbar{height:4px!important}
  #battle .inline-turn-picker{padding:8px}
  #battle #inlineMovePickerChoices{gap:5px}
  #battle #inlineMovePickerChoices .move-choice{min-height:48px;padding:6px 7px}
