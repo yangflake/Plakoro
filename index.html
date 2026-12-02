@@ -934,6 +934,38 @@ makeMove('메탈클로',{강철:1,무색:2},30,[{poses:['정방향'],type:'bonus
 makeMove('돌려차기',{격투:3},20,[{poses:['정방향','물구나무','뒤로'],type:'bonus',value:30}])
 ]}];
 
+
+const canonicalBaseMoves={
+'이상해씨':[
+makeMove('아로마스톰',{풀:4},30,[{poses:['정방향'],type:'heal',value:50}]),
+makeMove('걸어당기기',{풀:1},10,[{poses:['정방향','뒤로','왼쪽','오른쪽'],type:'bonus',value:10}]),
+makeMove('미니드레인',{풀:2},20,[{poses:['정방향','뒤로'],type:'heal',value:20}]),
+makeMove('씨폭탄',{풀:3},20,[{poses:['정방향','왼쪽','오른쪽'],type:'bonus',value:30}]),
+makeMove('진화찬스!',{},0,[],'진화 주사위와 캐릭터 주사위를 함께 굴린다. 진화 성공 시 이상해풀로 진화하고 HP +30. 정방향이면 자신의 턴을 한 번 더 진행.',{evolutionMove:true})
+],
+'파이리':[
+makeMove('플레임업',{불꽃:3},20,[{poses:['정방향'],type:'diceShift',selfNext:2},{poses:['물구나무'],type:'diceShift',selfNext:-2}]),
+makeMove('태우기',{불꽃:1},10,[{poses:['정방향','뒤로'],type:'bonus',value:20}]),
+makeMove('불꽃의발톱',{불꽃:2},20,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:20}]),
+makeMove('히트태클',{불꽃:3},30,[{poses:['정방향','뒤로'],type:'bonus',value:40},{poses:['물구나무','엎드림'],type:'selfDamage',value:20}]),
+makeMove('진화찬스!',{},0,[],'진화 주사위와 캐릭터 주사위를 함께 굴린다. 진화 성공 시 리자드로 진화하고 HP +30. 정방향이면 자신의 턴을 한 번 더 진행.',{evolutionMove:true})
+],
+'꼬부기':[
+makeMove('단단한등껍질',{물:3},20,[{poses:['엎드림'],type:'reduceSelfNext',value:50}]),
+makeMove('물뿌리기',{물:1},10,[{poses:['정방향','엎드림','왼쪽','오른쪽'],type:'bonus',value:10}]),
+makeMove('등껍질태클',{물:2},20,[{poses:['정방향','물구나무','엎드림'],type:'reduceSelfNext',value:10}]),
+makeMove('회전어택',{물:3},20,[{poses:['정방향','엎드림','왼쪽','오른쪽'],type:'bonus',value:20}]),
+makeMove('진화찬스!',{},0,[],'진화 주사위와 캐릭터 주사위를 함께 굴린다. 진화 성공 시 어니부기로 진화하고 HP +30. 정방향이면 자신의 턴을 한 번 더 진행.',{evolutionMove:true})
+],
+'피카츄':[makeMove('크리티컬볼트',{번개:4},30,[{poses:['정방향'],type:'bonus',value:60}])],
+'이브이':[makeMove('드러눕기',{비행:2},0,[{poses:['정방향'],type:'heal',value:10},{poses:['뒤로','엎드림'],type:'heal',value:20}])],
+'뮤':[makeMove('미라클빔',{에스퍼:2},10,[{poses:['정방향'],type:'bonus',value:50}])]
+};
+Object.entries(canonicalBaseMoves).forEach(([name,moves])=>{
+ const p=starterData.find(x=>x.name===name);
+ if(p)moves.forEach(m=>{if(!p.moves.some(x=>x.name===m.name))p.moves.push(m)});
+});
+
 const expansionData=[
 {name:'개굴닌자',hp:120,type:'물',weakness:'풀',moves:[
 makeMove('폭포오르기',{물:2},20,[{poses:['정방향','뒤로','엎드림'],type:'bonus',value:20}]),
@@ -1097,7 +1129,9 @@ function showAppDiagnostic(message){
 }
 window.addEventListener('error',e=>showAppDiagnostic('화면 처리 중 오류: '+(e.message||'알 수 없는 오류')+' · 저장 데이터는 자동 초기화하지 않았습니다. JSON 내보내기/백업으로 원본을 보존해 주세요.'));
 window.addEventListener('unhandledrejection',e=>showAppDiagnostic('비동기 처리 중 오류: '+String(e.reason?.message||e.reason||'알 수 없는 오류')+' · 저장 데이터는 자동 초기화하지 않았어.'));
-let db=load(), battle={started:false,over:false,turn:1,active:'1',hp1:120,hp2:120,lastMove:{'1':null,'2':null},slots:{'1':[],'2':[]},effects:{'1':{},'2':{}},lastRoll:[],lastRollBySide:{'1':[],'2':[]},lastFailed:{'1':false,'2':false},poisoned:{'1':false,'2':false}};
+let db=load();
+Object.entries(canonicalBaseMoves).forEach(([name,moves])=>{const p=db.pokemon?.find(x=>x.name===name);if(!p)return;p.moves=Array.isArray(p.moves)?p.moves:[];moves.forEach(m=>{if(!p.moves.some(x=>x.name===m.name)){const copy={...m,id:slug(name)+'-'+p.moves.length};p.moves.push(copy)}})});
+let battle={started:false,over:false,turn:1,active:'1',hp1:120,hp2:120,lastMove:{'1':null,'2':null},slots:{'1':[],'2':[]},effects:{'1':{},'2':{}},lastRoll:[],lastRollBySide:{'1':[],'2':[]},lastFailed:{'1':false,'2':false},poisoned:{'1':false,'2':false}};
 /* Keep this move's canonical rule and description visible even when an older saved
    Pokémon record predates the latest default data. This only patches this one move
    in memory and never resets or rewrites the user's saved data. */
