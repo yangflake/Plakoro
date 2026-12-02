@@ -634,3 +634,17 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
   assert(html.includes('function energyIconHtml'), 'energy dice must render image-backed type icons');
   assert(moveUI.includes('move-cost-icons'), 'move cards must render image-backed energy cost icons');
 }
+
+
+{
+  const own = {};
+  const { result } = run({ type: 'customizeEnergyDie', poses: ['정방향'] }, { own, posture: '정방향' });
+  assert.equal(own.customizeEnergyDie, true, 'Transform Slash should grant an energy-die customization action');
+  assert(result.notes.some(n => n.includes('커스텀칩')), 'customization effect should be reported');
+}
+{
+  const html = fs.readFileSync('./index.html', 'utf8');
+  assert(html.includes('id="energyDieCustomizeModal"'), 'Transform Slash should open a die customization modal');
+  assert(html.includes('function saveEnergyDieCustomization()'), 'die customization should save the selected die faces');
+  assert(html.includes("db.rules.diceFaces=all"), 'customized energy die faces should persist in the existing database');
+}
