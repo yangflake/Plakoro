@@ -129,7 +129,9 @@ $('pvpSignOut').onclick=logoutCurrentUser;
 $('headerLogout').onclick=logoutCurrentUser;
 $('pvpRefreshLeaderboard').onclick=function(){if(!initClient())return;loadLeaderboard()};
 
-function roster(){return (db&&Array.isArray(db.pokemon)&&db.pokemon.length?db.pokemon:starterData)}
+var NON_SELECTABLE_EVOLUTION_NAMES=['리자드','이상해풀','어니부기','리자몽','이상해꽃','거북왕'];
+function isDirectBattleSelectable(p){return !!p&&NON_SELECTABLE_EVOLUTION_NAMES.indexOf(p.name)<0}
+function roster(){return (db&&Array.isArray(db.pokemon)&&db.pokemon.length?db.pokemon:starterData).filter(isDirectBattleSelectable)}
 function findMon(name){return roster().find(function(p){return p.name===name})||roster()[0]}
 function setBattleSprite(imgId,player,isBack){var img=$(imgId);if(!img)return;var name=roomState&&roomState.revealed&&player?player.pokemon:'';if(!name){img.hidden=true;img.removeAttribute('src');img.onerror=null;return}img.alt=name+' 도트 이미지';var sprite=window.PlakoroPokemonSprites&&window.PlakoroPokemonSprites.get(name,isBack);if(!sprite){img.hidden=true;img.removeAttribute('src');return}if(img.dataset.spriteId===String(sprite.id)&&img.dataset.spriteBack===String(!!isBack)&&!img.hidden)return;img.dataset.spriteId=String(sprite.id);img.dataset.spriteBack=String(!!isBack);img.dataset.fallbackSrc=sprite.fallback;img.onerror=function(){if(img.dataset.fallbackSrc&&img.src!==img.dataset.fallbackSrc){img.src=img.dataset.fallbackSrc}else{img.hidden=true}};img.onload=function(){img.hidden=false};img.src=sprite.src}
 function refreshBattleSprites(){var ps=roomState&&roomState.players||{},ids=Object.keys(ps),me=ps[playerId]||null,otherId=ids.find(function(id){return id!==playerId}),other=otherId?ps[otherId]:null;setBattleSprite('pvpOpponentSprite',other,false);setBattleSprite('pvpSelfSprite',me,false)}
