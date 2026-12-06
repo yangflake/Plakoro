@@ -655,3 +655,15 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
   assert(pvp.includes('energy-type-icon'), 'PvP roll display must use image-backed type icons');
   assert(html.includes("db.rules.diceFaces=all"), 'customized energy die faces should persist in the existing database');
 }
+
+{
+ const roster=[{name:'이상해씨'},{name:'이상해풀',evolutionFrom:'이상해씨'},{name:'이상해꽃',evolutionFrom:'이상해풀'}];
+ assert.equal(core.getEvolutionTarget('이상해씨',roster).name,'이상해풀');
+ assert.equal(core.getEvolutionTarget('이상해풀',roster).name,'이상해꽃');
+ assert.equal(core.getEvolutionTarget('이상해꽃',roster),null);
+ assert.equal(core.getEvolutionTarget('피카츄',roster),null);
+ assert.equal(core.rollEvolutionDie(0),true);
+ assert.equal(core.rollEvolutionDie(0.16),true);
+ assert.equal(core.rollEvolutionDie(1/6),false);
+ assert.equal(core.rollEvolutionDie(0.99),false);
+}

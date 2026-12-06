@@ -1,6 +1,15 @@
 /* Shared battle rules used by VS AI and online PvP. Keep deterministic rules here. */
 (function(root){
  'use strict';
+ function getEvolutionTarget(name,pokemonList){
+  var next={'이상해씨':'이상해풀','이상해풀':'이상해꽃','파이리':'리자드','리자드':'리자몽','꼬부기':'어니부기','어니부기':'거북왕'}[name];
+  if(!next||!Array.isArray(pokemonList))return null;
+  return pokemonList.find(function(p){return p&&p.name===next&&p.evolutionFrom===name;})||null;
+ }
+ function rollEvolutionDie(randomValue){
+  var value=typeof randomValue==='number'?randomValue:Math.random();
+  return value>=0&&value<1/6;
+ }
  function rollCounts(roll){
   var counts={};
   (roll||[]).forEach(function(face){
@@ -118,5 +127,5 @@
   if(failed){damage=0;damageParts=[];heal=0;selfDamage=0}
   return {damage:damage,damageParts:damageParts,heal:heal,selfDamage:selfDamage,failed:failed,roll:roll,counts:counts,notes:notes};
  }
- root.PlakoroBattleCore={rollCounts:rollCounts,canPay:canPay,pose:pose,attackType:attackType,poseInfo:poseInfo,validateMove:validateMove,diceCount:diceCount,applyDamageRules:applyDamageRules,applyMoveEffects:applyMoveEffects};
+ root.PlakoroBattleCore={rollCounts:rollCounts,canPay:canPay,pose:pose,attackType:attackType,poseInfo:poseInfo,validateMove:validateMove,diceCount:diceCount,getEvolutionTarget:getEvolutionTarget,rollEvolutionDie:rollEvolutionDie,applyDamageRules:applyDamageRules,applyMoveEffects:applyMoveEffects};
 })(typeof window!=='undefined'?window:this);
