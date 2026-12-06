@@ -4,7 +4,7 @@
  function getEvolutionTarget(name,pokemonList){
   var next={'이상해씨':'이상해풀','이상해풀':'이상해꽃','파이리':'리자드','리자드':'리자몽','꼬부기':'어니부기','어니부기':'거북왕'}[name];
   if(!next||!Array.isArray(pokemonList))return null;
-  return pokemonList.find(function(p){return p&&p.name===next&&p.evolutionFrom===name;})||null;
+  return pokemonList.find(function(p){return p&&p.name===next;})||null;
  }
  function rollEvolutionDie(randomValue){
   var value=typeof randomValue==='number'?randomValue:Math.random();

@@ -657,7 +657,7 @@ console.log('Battle core tests passed: shared helpers, all effect handlers and e
 }
 
 {
- const roster=[{name:'이상해씨'},{name:'이상해풀',evolutionFrom:'이상해씨'},{name:'이상해꽃',evolutionFrom:'이상해풀'}];
+ const roster=[{name:'이상해씨'},{name:'이상해풀'},{name:'이상해꽃'},{name:'파이리'},{name:'리자드'},{name:'리자몽'},{name:'꼬부기'},{name:'어니부기'},{name:'거북왕'}];
  assert.equal(core.getEvolutionTarget('이상해씨',roster).name,'이상해풀');
  assert.equal(core.getEvolutionTarget('이상해풀',roster).name,'이상해꽃');
  assert.equal(core.getEvolutionTarget('이상해꽃',roster),null);
