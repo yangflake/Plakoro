@@ -1178,6 +1178,8 @@ function showAppDiagnostic(message){
 window.addEventListener('error',e=>showAppDiagnostic('화면 처리 중 오류: '+(e.message||'알 수 없는 오류')+' · 저장 데이터는 자동 초기화하지 않았습니다. JSON 내보내기/백업으로 원본을 보존해 주세요.'));
 window.addEventListener('unhandledrejection',e=>showAppDiagnostic('비동기 처리 중 오류: '+String(e.reason?.message||e.reason||'알 수 없는 오류')+' · 저장 데이터는 자동 초기화하지 않았어.'));
 let db=load();
+// Add the newly released Evolution Chance card to existing saved starter records without replacing user data.
+['이상해씨','파이리','꼬부기'].forEach(name=>{const saved=db.pokemon?.find(p=>p.name===name),freshMon=starterData.find(p=>p.name===name),evo=freshMon?.moves.find(m=>m.evolutionMove);if(saved&&evo&&!saved.moves.some(m=>m.evolutionMove)){saved.moves.push({...evo,id:slug(name)+'-'+saved.moves.length});}});
 Object.entries(canonicalBaseMoves).forEach(([name,moves])=>{const p=db.pokemon?.find(x=>x.name===name);if(!p)return;p.moves=Array.isArray(p.moves)?p.moves:[];moves.forEach(m=>{if(!p.moves.some(x=>x.name===m.name)){const copy={...m,id:slug(name)+'-'+p.moves.length};p.moves.push(copy)}})});
 let battle={started:false,over:false,turn:1,active:'1',hp1:120,hp2:120,lastMove:{'1':null,'2':null},slots:{'1':[],'2':[]},effects:{'1':{},'2':{}},lastRoll:[],lastRollBySide:{'1':[],'2':[]},lastFailed:{'1':false,'2':false},poisoned:{'1':false,'2':false}};
 /* Keep this move's canonical rule and description visible even when an older saved
